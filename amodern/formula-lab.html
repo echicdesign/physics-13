@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Physics Formula</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Trocchi&display=swap">
+<style>
+  :root{
+    --bg:#F5F7F8; --surface:#FFFFFF; --surface-2:#EDF1F2;
+    --ink:#1B2730; --ink-muted:#5B6870; --border:#D6DEE1;
+    --accent:#0E6E6B; --on-accent:#F6FBFA;
+    --input-line:#B6C1C5; --focus-ring: rgba(14,110,107,0.25);
+    --bad:#B3432E; --good:#1E7A46;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10171B; --surface:#17222A; --surface-2:#1E2B31;
+      --ink:#E7EEF0; --ink-muted:#9FB0B6; --border:#2B3C43;
+      --accent:#4FD1C0; --on-accent:#082220;
+      --input-line:#3A4B52; --focus-ring: rgba(79,209,192,0.28);
+      --bad:#E5806A; --good:#5FCB8C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10171B; --surface:#17222A; --surface-2:#1E2B31;
+    --ink:#E7EEF0; --ink-muted:#9FB0B6; --border:#2B3C43;
+    --accent:#4FD1C0; --on-accent:#082220;
+    --input-line:#3A4B52; --focus-ring: rgba(79,209,192,0.28);
+    --bad:#E5806A; --good:#5FCB8C;
+  }
+  *{ box-sizing:border-box; }
+  body{ background:var(--bg); color:var(--ink); font-family:'Public Sans', -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+  .wrap{ max-width:760px; margin:0 auto; padding:20px 22px 60px; }
+
+  .title-row{ margin-bottom:12px; display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; }
+  h1{ font-family:'Fraunces', Georgia, serif; font-weight:700; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.2; margin:0; display:inline; text-wrap:balance; }
+  .eyebrow-inline{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.04em; color:var(--ink-muted); }
+  .nav-link{ text-decoration:none; align-self:center; }
+  .header-actions{ margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .topic-select{
+    font-family:'Fraunces', serif; font-weight:600; font-size:0.95rem;
+    padding:8px 34px 8px 14px; border-radius:9px; border:1.5px solid var(--border);
+    background:var(--surface) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="%235B6870"><path d="M5.5 7.5l4.5 5 4.5-5z"/></svg>') no-repeat right 10px center;
+    background-size:16px; color:var(--ink); cursor:pointer; appearance:none; -webkit-appearance:none;
+    max-width:100%;
+  }
+  .topic-select:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  button.ghost-btn, a.ghost-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--ink-muted); background:var(--surface); border:1px solid var(--border);
+    border-radius:7px; padding:7px 12px; cursor:pointer; display:inline-block;
+  }
+  button.ghost-btn:hover, a.ghost-btn:hover{ color:var(--ink); border-color:var(--input-line); }
+  button.ghost-btn:focus-visible, a.ghost-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  button.danger-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--bad); background:var(--surface); border:1px solid var(--bad);
+    border-radius:7px; padding:7px 12px; cursor:pointer;
+  }
+  button.danger-btn:hover{ background:var(--bad); color:#fff; }
+  button.danger-btn:focus-visible{ outline:2px solid var(--bad); outline-offset:2px; }
+
+  .toprow{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+
+  .tab-bar{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tab-btn{
+    font-family:'Fraunces', serif; font-weight:600; font-size:0.95rem;
+    padding:9px 18px; border-radius:10px 10px 0 0; border:1px solid var(--border);
+    border-bottom:none; background:var(--surface-2); color:var(--ink-muted); cursor:pointer;
+  }
+  .tab-btn.active{ background:var(--surface); color:var(--ink); border-color:var(--accent); }
+  .tab-btn:disabled{ opacity:0.45; cursor:not-allowed; }
+  .tab-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .topic-panel[hidden]{ display:none; }
+
+  .badge{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:5px 12px; color:var(--ink-muted); }
+  .mode-toggle{ display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; }
+  .mode-btn{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; padding:6px 13px; background:var(--surface); color:var(--ink-muted); border:none; cursor:pointer; }
+  .mode-btn.active{ background:var(--accent); color:var(--on-accent); }
+  .mode-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .problem-card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px 26px; }
+  .problem-text{ font-family:'Fraunces', serif; font-size:1.15rem; line-height:1.5; margin:0 0 18px; text-wrap:balance; }
+  .facts-row{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .fact-chip{ font-family:'Trocchi', serif; font-size:0.95rem; font-weight:600; padding:8px 14px; border-radius:9px; border:1.5px solid; background:var(--surface-2); }
+  .find-chip{ font-family:'Trocchi', serif; font-size:0.95rem; font-weight:700; padding:8px 14px; border-radius:9px; border:1.5px dashed; }
+
+  .id-block{ margin-bottom:22px; }
+  .id-block-label{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.02em; color:var(--ink-muted); margin:0 0 10px; }
+  .id-grid{ display:grid; gap:12px; }
+  .id-grid-2{ grid-template-columns:repeat(auto-fit, minmax(100px,1fr)); }
+  .id-grid-3{ grid-template-columns:repeat(auto-fit, minmax(110px,1fr)); }
+  .id-grid-4{ grid-template-columns:repeat(auto-fit, minmax(90px,1fr)); }
+  .id-field{ display:flex; flex-direction:column; gap:6px; }
+  .id-field label{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .id-field input{ font-family:'Trocchi', serif; font-size:0.92rem; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:9px 10px; width:100%; box-sizing:border-box; }
+  .id-field input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--focus-ring); }
+  .id-field input.ok{ border-color:var(--good); }
+  .id-field input.bad{ border-color:var(--bad); }
+  .known-fact-block{ margin-bottom:14px; }
+  .known-fact-block:last-child{ margin-bottom:0; }
+  .known-fact-heading{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted); margin:0 0 6px; }
+
+  .fact-guess-grid{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+  .fact-guess{ display:flex; flex-direction:column; gap:8px; min-width:220px; flex:1 1 220px; }
+  .fact-value-chip{ font-family:'Trocchi', serif; font-size:0.95rem; font-weight:600; padding:8px 14px; border-radius:9px; border:1.5px solid var(--border); background:var(--surface-2); color:var(--ink); text-align:center; }
+  .fact-guess label{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .fact-guess-input{ font-family:'Trocchi', serif; font-size:0.95rem; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:10px 12px; }
+  .fact-guess-input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--focus-ring); }
+  .fact-guess-input.ok{ border-color:var(--good); }
+  .fact-guess-input.bad{ border-color:var(--bad); }
+
+  .formula-input-wrap{ display:block; }
+  .greek-wrap{ position:relative; display:inline-block; margin-top:8px; }
+  .greek-trigger{ font-family:'Public Sans', sans-serif; font-size:0.78rem; font-style:italic; background:none; border:none; border-bottom:1px dotted var(--ink-muted); padding:2px 0; cursor:pointer; color:var(--ink-muted); }
+  .greek-trigger:hover{ color:var(--accent); border-bottom-color:var(--accent); }
+  .greek-trigger:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .greek-popup{ position:absolute; top:100%; left:0; margin-top:6px; z-index:20; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; box-shadow:0 10px 28px rgba(0,0,0,0.25); min-width:230px; }
+  .greek-popup[hidden]{ display:none; }
+  .greek-opt{ display:flex; flex-direction:column; align-items:center; gap:2px; font-family:'IBM Plex Mono', monospace; font-size:1.15rem; color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:8px 4px; cursor:pointer; }
+  .greek-opt span{ font-family:'Public Sans', sans-serif; font-size:0.62rem; color:var(--ink-muted); font-style:italic; }
+  .greek-opt:hover{ border-color:var(--accent); }
+  .greek-opt:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .calc-wrap{ position:relative; display:inline-block; }
+  .calc-trigger{ font-family:'IBM Plex Mono', monospace; font-size:1rem; line-height:1; background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:10px 12px; cursor:pointer; color:var(--ink-muted); }
+  .calc-trigger:hover{ color:var(--ink); border-color:var(--accent); }
+  .calc-trigger:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .calc-popup{ position:absolute; bottom:100%; right:0; margin-bottom:8px; z-index:30; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:0 12px 32px rgba(0,0,0,0.28); width:230px; }
+  .calc-popup[hidden]{ display:none; }
+  .calc-display{ width:100%; box-sizing:border-box; font-family:'IBM Plex Mono', monospace; font-size:1.3rem; text-align:right; padding:10px 12px; margin-bottom:8px; border:1.5px solid var(--input-line); border-radius:8px; background:var(--surface-2); color:var(--ink); }
+  .calc-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .calc-btn{ font-family:'IBM Plex Mono', monospace; font-size:1rem; padding:10px 0; border:1px solid var(--border); border-radius:7px; background:var(--surface-2); color:var(--ink); cursor:pointer; }
+  .calc-btn:hover{ border-color:var(--accent); }
+  .calc-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .calc-btn.calc-op{ color:var(--accent); font-weight:600; }
+  .calc-btn.calc-clear{ color:var(--bad); }
+  .calc-btn.calc-eq{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .calc-btn.calc-zero{ grid-column:span 2; }
+  .calc-use-row{ margin-top:8px; }
+  .calc-use-btn{ width:100%; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; font-weight:600; padding:9px 0; border:none; border-radius:8px; background:var(--accent); color:var(--on-accent); cursor:pointer; }
+  .calc-use-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .field-row{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+  .field-row label{ font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .field-row input, .field-row select{ font-family:'Trocchi', serif; font-size:1.05rem; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:12px 14px; }
+  .field-row input:focus, .field-row select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--focus-ring); }
+  .field-row input.ok, .field-row select.ok{ border-color:var(--good); }
+  .field-row input.bad, .field-row select.bad{ border-color:var(--bad); }
+  .field-hint{ font-size:0.8rem; color:var(--ink-muted); font-style:italic; margin:2px 0 0; }
+
+  .answer-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .answer-row #answerInput{ flex:2 1 120px; }
+  .answer-row .answer-unit-input{ flex:1 1 90px; }
+
+  .actions-row{ display:flex; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+  .check-btn{ font-family:'IBM Plex Mono', monospace; font-size:0.9rem; font-weight:600; color:var(--on-accent); background:var(--accent); border:none; border-radius:9px; padding:11px 22px; cursor:pointer; }
+  .check-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .feedback{ font-size:0.9rem; color:var(--ink-muted); }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal-overlay[hidden]{ display:none; }
+  .modal-box{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:30px 32px; max-width:420px; text-align:center; box-shadow:0 16px 50px rgba(0,0,0,0.3); animation: celebrate-pop 0.55s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes celebrate-pop{ 0%{ transform:scale(0.3) rotate(-20deg); opacity:0; } 60%{ transform:scale(1.08) rotate(8deg); opacity:1; } 80%{ transform:scale(0.96) rotate(-3deg); } 100%{ transform:scale(1) rotate(0deg); } }
+  .modal-title{ font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem; margin:0 0 12px; }
+  .modal-summary{ color:var(--ink-muted); line-height:1.55; margin:0 0 22px; }
+  .modal-box-compact{ padding:22px 34px; }
+  .modal-box-compact .modal-title{ margin:0; color:var(--good); }
+  .next-btn{ font-family:'IBM Plex Mono', monospace; font-size:0.9rem; font-weight:600; color:var(--on-accent); background:var(--accent); border:none; border-radius:9px; padding:11px 26px; cursor:pointer; }
+  .next-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .pic-lightbox{ position:fixed; inset:0; z-index:60; background:rgba(0,0,0,0.88); display:flex; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
+  .pic-lightbox[hidden]{ display:none; }
+  .pic-lightbox-gallery{ display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; max-width:92vw; max-height:92vh; overflow:auto; cursor:auto; }
+  .pic-lightbox-figure{ margin:0; text-align:center; }
+  .pic-lightbox-figure img{ max-width:min(85vw,360px); max-height:70vh; object-fit:contain; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,0.5); display:block; }
+  .pic-lightbox-figure figcaption{ margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:#fff; letter-spacing:0.03em; }
+  .pic-lightbox-close{ position:absolute; top:12px; right:12px; font-family:'IBM Plex Mono', monospace; font-size:1.3rem; line-height:1; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.5); color:#fff; cursor:pointer; }
+  .pic-lightbox-close:hover{ background:rgba(255,255,255,0.15); }
+  .pic-lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } .modal-box{ animation:none !important; } }
+  .nuc-eq{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; font-family:'Trocchi', serif; font-size:1.6rem; margin:0 0 16px; padding:18px; background:var(--surface-2); border-radius:12px; }
+  .nuc{ display:inline-flex; align-items:center; }
+  .nuc-nums{ display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.6em; line-height:1.15; margin-right:2px; }
+  .nuc-hidden{ border:2px dashed var(--accent); border-radius:8px; padding:2px 16px; color:var(--accent); font-weight:700; }
+  .nuc-op{ color:var(--ink-muted); }
+  .nuc-coef{ margin-right:3px; }
+  .id-grid .field-row{ margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title-row">
+    <h1>Modern Physics Formula</h1><span class="eyebrow-inline">AS91525 &middot; Modern Physics &middot; rearrange, substitute, solve</span>
+    <div class="header-actions">
+      <select id="topicSelect" class="topic-select" aria-label="Topic">
+        <optgroup label="Photons and the photoelectric effect">
+          <option value="photon">Photon Energy (E = hf)</option>
+          <option value="cfl">Light Wave Equation (c = f&lambda;)</option>
+          <option value="ev">Electronvolts and Joules</option>
+          <option value="workfn">Work Function and Threshold</option>
+          <option value="photo">Photoelectric Equation</option>
+          <option value="stop">Stopping Voltage (E&#8342; = qV)</option>
+        </optgroup>
+        <optgroup label="Atoms and line spectra">
+          <option value="level">Hydrogen Energy Levels</option>
+          <option value="gap">Photon Energy from a Level Change</option>
+          <option value="ionise">Ionisation Energy</option>
+          <option value="rydberg">Rydberg Formula</option>
+        </optgroup>
+        <optgroup label="Nuclear physics">
+          <option value="emc2">Mass and Energy (&Delta;E = &Delta;mc&sup2;)</option>
+          <option value="defect">Mass Defect</option>
+          <option value="bepn">Binding Energy per Nucleon</option>
+          <option value="nuceq">Balancing Nuclear Equations</option>
+        </optgroup>
+      </select>
+      <button class="ghost-btn danger-btn" id="newStudentBtn" type="button">New student &mdash; clear everything</button>
+      <a class="ghost-btn nav-link" href="../">&#127968; All tools</a>
+    </div>
+  </div>
+  <section class="topic-panel" data-topic="photon">
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-photon"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-photon" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-photon"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="cfl" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-cfl"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-cfl" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-cfl"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="ev" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-ev"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-ev" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-ev"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="workfn" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-workfn"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-workfn" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-workfn"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="photo" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-photo"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-photo" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-photo"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="stop" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-stop"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-stop" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-stop"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="level" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-level"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-level" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-level"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="gap" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-gap"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-gap" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-gap"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="ionise" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-ionise"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-ionise" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-ionise"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="rydberg" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-rydberg"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-rydberg" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-rydberg"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="emc2" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-emc2"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-emc2" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-emc2"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="defect" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-defect"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-defect" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-defect"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="bepn" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-bepn"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-bepn" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-bepn"></div>
+  </section>
+
+  <section class="topic-panel" data-topic="nuceq" hidden>
+    <div class="toprow">
+      <span class="badge" id="scoreBadge-nuceq"><b>0</b> / 6 correct this round</span>
+      <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick the rearranged formula from a list. Confident: write the rearranged formula yourself. Expert: no formula shown -- just solve it.">
+        <button class="mode-btn" data-mode="learner" type="button">Learner</button>
+        <button class="mode-btn" data-mode="confident" type="button">Confident</button>
+        <button class="mode-btn" data-mode="expert" type="button">Expert</button>
+      </div>
+      <button class="ghost-btn" id="newRoundBtn-nuceq" type="button">New round</button>
+    </div>
+    <div class="problem-card" id="problemCard-nuceq"></div>
+  </section>
+
+</div>
+
+<div class="modal-overlay" id="roundDoneModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <h2 class="modal-title" id="roundDoneTitle">Round complete!</h2>
+    <p class="modal-summary" id="roundDoneSummary"></p>
+    <button class="next-btn" id="roundDoneBtn" type="button">Next round</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="correctModal" hidden>
+  <div class="modal-box modal-box-compact" role="status" aria-live="polite">
+    <h2 class="modal-title">Correct!</h2>
+  </div>
+</div>
+<script>
+  // Shared helpers used by every topic's script below -- pure UI/utility
+  // functions with no topic-specific data, so they're defined once here
+  // instead of duplicated in each topic's own script block.
+  "use strict";
+
+  window.formulaLabTopics = window.formulaLabTopics || [];
+
+  function isDarkMode(){
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if(explicit === 'dark') return true;
+    if(explicit === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; }
+    return a;
+  }
+  var SUPERSCRIPT_DIGITS = { '⁰':'0', '¹':'1', '²':'2', '³':'3', '⁴':'4', '⁵':'5', '⁶':'6', '⁷':'7', '⁸':'8', '⁹':'9', '⁻':'-' };
+  function normalizeNumber(s){
+    // keeps e/E and + so real scientific notation (5.97e24, 6.67E-11)
+    // parses correctly, and also turns calculator-style "4.7×10^-6",
+    // "4.7 x 10⁻⁶" or "4.7*10^(-6)" into 4.7e-6 for the capacitor topics.
+    var t = (s||'').toString().trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
+    t = t.replace(/10([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function(m, sup){
+      return '10^' + sup.split('').map(function(c){ return SUPERSCRIPT_DIGITS[c]; }).join('');
+    });
+    t = t.replace(/[×xX*]10\^\(?([+\-]?\d+)\)?/, 'e$1');
+    return parseFloat(t.replace(/[^0-9.\-eE+]/g,''));
+  }
+  function normalizeGuess(s){
+    return (s||'').toString().trim().toLowerCase().replace(/[^a-z0-9δθωατεφϕλβγ]/gi,'');
+  }
+
+  // Greek letters used in modern physics: λ, φ, Δ (and the decay particles).
+  var GREEK_LETTERS = [
+    { ch:'λ', name:'lambda' },
+    { ch:'φ', name:'phi' },
+    { ch:'Δ', name:'delta' },
+    { ch:'α', name:'alpha' },
+    { ch:'β', name:'beta' },
+    { ch:'γ', name:'gamma' }
+  ];
+
+  function buildGreekHelper(){
+    var optsHtml = GREEK_LETTERS.map(function(g){
+      return '<button type="button" class="greek-opt" data-char="'+g.ch+'">'+g.ch+'<span>'+g.name+'</span></button>';
+    }).join('');
+    return '<div class="greek-wrap">' +
+      '<button type="button" class="greek-trigger">Greek ▾</button>' +
+      '<div class="greek-popup" hidden>'+optsHtml+'</div>' +
+    '</div>';
+  }
+  function buildGreekInputHtml(extraAttrs, placeholder){
+    return '<div class="formula-input-wrap">' +
+      '<input type="text" autocomplete="off" spellcheck="false" ' + extraAttrs +
+        (placeholder ? ' placeholder="'+placeholder+'"' : '') + '>' +
+      buildGreekHelper() +
+    '</div>';
+  }
+  function buildFormulaInputHtml(id, placeholder){
+    return buildGreekInputHtml('id="'+id+'"', placeholder);
+  }
+  function closeAllGreekPopups(){
+    document.querySelectorAll('.greek-popup').forEach(function(p){ p.hidden = true; });
+  }
+  document.addEventListener('click', closeAllGreekPopups);
+  function wireGreekPopups(scope){
+    scope.querySelectorAll('.greek-wrap').forEach(function(wrap){
+      var trigger = wrap.querySelector('.greek-trigger');
+      var popup = wrap.querySelector('.greek-popup');
+      trigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        var wasOpen = !popup.hidden;
+        closeAllGreekPopups();
+        closeCalcPopup();
+        popup.hidden = wasOpen;
+      });
+      popup.querySelectorAll('.greek-opt').forEach(function(opt){
+        opt.addEventListener('click', function(e){
+          e.stopPropagation();
+          var input = wrap.parentElement.querySelector('input');
+          if(input){
+            var ch = opt.getAttribute('data-char');
+            var start = input.selectionStart != null ? input.selectionStart : input.value.length;
+            var end = input.selectionEnd != null ? input.selectionEnd : input.value.length;
+            input.value = input.value.slice(0,start) + ch + input.value.slice(end);
+            input.focus();
+            input.selectionStart = input.selectionEnd = start + ch.length;
+            input.classList.remove('ok','bad');
+          }
+          popup.hidden = true;
+        });
+      });
+    });
+  }
+
+  // Simple four-function calculator, toggled beside the answer field.
+  function buildCalculatorHtml(){
+    return '<div class="calc-wrap">' +
+      '<button type="button" class="calc-trigger" aria-label="Open calculator">🖩</button>' +
+      '<div class="calc-popup" hidden>' +
+        '<input class="calc-display" type="text" readonly value="0" aria-label="Calculator display">' +
+        '<div class="calc-grid">' +
+          '<button type="button" class="calc-btn calc-clear" data-calc-key="C">C</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="±">±</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="⌫">⌫</button>' +
+          '<button type="button" class="calc-btn calc-op" data-calc-key="÷">÷</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="7">7</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="8">8</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="9">9</button>' +
+          '<button type="button" class="calc-btn calc-op" data-calc-key="×">×</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="4">4</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="5">5</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="6">6</button>' +
+          '<button type="button" class="calc-btn calc-op" data-calc-key="−">−</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="1">1</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="2">2</button>' +
+          '<button type="button" class="calc-btn" data-calc-key="3">3</button>' +
+          '<button type="button" class="calc-btn calc-op" data-calc-key="+">+</button>' +
+          '<button type="button" class="calc-btn calc-zero" data-calc-key="0">0</button>' +
+          '<button type="button" class="calc-btn" data-calc-key=".">.</button>' +
+          '<button type="button" class="calc-btn calc-eq" data-calc-key="=">=</button>' +
+        '</div>' +
+        '<div class="calc-use-row">' +
+          '<button type="button" class="calc-use-btn" type="button">Use this answer ↓</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function closeCalcPopup(){
+    document.querySelectorAll('.calc-popup').forEach(function(p){ p.hidden = true; });
+  }
+  document.addEventListener('click', closeCalcPopup);
+  function wireCalculator(scope){
+    var wrap = scope.querySelector('.calc-wrap');
+    if(!wrap) return;
+    var trigger = wrap.querySelector('.calc-trigger');
+    var popup = wrap.querySelector('.calc-popup');
+    var display = wrap.querySelector('.calc-display');
+    var useBtn = wrap.querySelector('.calc-use-btn');
+
+    var current = '0', pending = null, pendingOp = null, awaitingNew = false;
+
+    function render(){ display.value = current; }
+    function compute(a, op, b){
+      if(op === '+') return a + b;
+      if(op === '−') return a - b;
+      if(op === '×') return a * b;
+      if(op === '÷') return b === 0 ? NaN : a / b;
+      return b;
+    }
+    function pressDigit(d){
+      if(current === 'Error' || awaitingNew || current === '0'){ current = d; awaitingNew = false; }
+      else { current += d; }
+      render();
+    }
+    function pressDot(){
+      if(current === 'Error' || awaitingNew){ current = '0.'; awaitingNew = false; render(); return; }
+      if(current.indexOf('.') === -1){ current += '.'; render(); }
+    }
+    function pressOp(op){
+      var num = parseFloat(current);
+      if(pendingOp !== null && !awaitingNew){
+        num = compute(pending, pendingOp, num);
+        current = isNaN(num) ? 'Error' : String(num);
+        render();
+      }
+      pending = parseFloat(current);
+      pendingOp = op;
+      awaitingNew = true;
+    }
+    function pressEquals(){
+      if(pendingOp === null) return;
+      var num = parseFloat(current);
+      var result = compute(pending, pendingOp, num);
+      current = isNaN(result) ? 'Error' : String(result);
+      pendingOp = null; pending = null; awaitingNew = true;
+      render();
+    }
+    function pressClear(){
+      current = '0'; pending = null; pendingOp = null; awaitingNew = false; render();
+    }
+    function pressBackspace(){
+      if(current === 'Error' || awaitingNew) return;
+      current = current.length > 1 ? current.slice(0,-1) : '0';
+      render();
+    }
+    function pressSign(){
+      if(current === '0' || current === 'Error') return;
+      current = current.charAt(0) === '-' ? current.slice(1) : ('-' + current);
+      render();
+    }
+
+    trigger.addEventListener('click', function(e){
+      e.stopPropagation();
+      var wasOpen = !popup.hidden;
+      closeAllGreekPopups();
+      closeCalcPopup();
+      popup.hidden = wasOpen;
+    });
+    popup.addEventListener('click', function(e){ e.stopPropagation(); });
+    popup.querySelectorAll('.calc-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-calc-key');
+        if(key === 'C'){ pressClear(); }
+        else if(key === '⌫'){ pressBackspace(); }
+        else if(key === '±'){ pressSign(); }
+        else if(key === '='){ pressEquals(); }
+        else if(key === '+' || key === '−' || key === '×' || key === '÷'){ pressOp(key); }
+        else if(key === '.'){ pressDot(); }
+        else { pressDigit(key); }
+      });
+    });
+    useBtn.addEventListener('click', function(){
+      var answerInput = scope.querySelector('.answer-value-input');
+      if(answerInput && current !== 'Error'){
+        answerInput.value = current;
+        answerInput.classList.remove('ok','bad');
+      }
+      popup.hidden = true;
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Generic multi-target formula-topic engine, ported from
+  // amech/formula-lab.html for the Level 3 capacitor topics, which need
+  // a different unknown each round (Q, C or V ...). Electricity changes vs
+  // the mechanics copy: values in standard form with superscripts, unit
+  // prefixes (µF, mC, mm) accepted and converted, and a purely relative
+  // 2% tolerance, since the old 0.03 absolute floor would accept 0 for
+  // answers like 4.23 × 10⁻³ C.
+  // ---------------------------------------------------------------
+  function normalizeFormulaGeneric(s){
+    return (s||'').toString().trim().toLowerCase()
+      .replace(/½/g,'1/2')
+      .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(m){ return '^' + m.split('').map(function(c){ return SUPERSCRIPT_DIGITS[c]; }).join(''); })
+      .replace(/ε/g,'e')
+      .replace(/[φϕ]/g,'phi')
+      .replace(/λ/g,'lambda')
+      .replace(/δ/g,'delta')
+      .replace(/θ/g,'theta')
+      .replace(/π/g,'pi')
+      .replace(/ω/g,'omega')
+      .replace(/α/g,'alpha')
+      .replace(/τ/g,'tau')
+      .replace(/√/g,'sqrt')
+      .replace(/−/g,'-')
+      .replace(/[×✕✗*·]/g,'')
+      .replace(/[₀-₉]/g, function(ch){ return '0123456789'.charAt(ch.charCodeAt(0)-8320); })
+      .replace(/ᵣ/g,'r')
+      .replace(/ₜ/g,'t')
+      .replace(/ₖ/g,'k')
+      .replace(/ₙ/g,'n')
+      .replace(/_/g,'')
+      .replace(/÷/g,'/')
+      .replace(/\s+/g,'');
+  }
+  var SUPERSCRIPT = { '-':'⁻', '0':'⁰', '1':'¹', '2':'²', '3':'³', '4':'⁴', '5':'⁵', '6':'⁶', '7':'⁷', '8':'⁸', '9':'⁹' };
+  function sciDisplay(v){
+    var parts = v.toExponential(2).split('e');
+    var exp = String(parseInt(parts[1], 10)).split('').map(function(c){ return SUPERSCRIPT[c]; }).join('');
+    return parts[0] + ' × 10' + exp;
+  }
+  // 3 significant figures with trailing zeros kept (12.0, 3.00), the way NZQA
+  // prints data; whole numbers of 1000 or more stay as written (2200).
+  function sig3(v){
+    if(v === 0) return '0';
+    if(Math.abs(v) < 0.01 || Math.abs(v) >= 1e5) return sciDisplay(v);
+    if(Math.abs(v) >= 1000) return String(Math.round(v));
+    return v.toPrecision(3);
+  }
+  var UNIT_PREFIX = { 'µ':1e-6, 'μ':1e-6, 'u':1e-6, 'm':1e-3, 'n':1e-9, 'p':1e-12, 'k':1e3, 'M':1e6, 'G':1e9, 'T':1e12 };
+  // Returns the multiplier implied by a typed unit ("µF" -> 1e-6), or null if the
+  // unit does not match this quantity at all. An exact match always wins, so
+  // "m" for metres is scale 1, not milli-nothing.
+  // Modern physics: an energy asked for in joules may also be answered in
+  // eV, keV or MeV (allowEv), and is converted before checking.
+  function unitScale(aliases, raw, allowEv){
+    var list = aliases.map(normalizeGuess);
+    var s = (raw||'').toString().trim();
+    if(allowEv && list.indexOf('j') !== -1){
+      var ev = s.replace(/\s+/g,'').toLowerCase();
+      if(ev === 'ev') return 1.60e-19;
+      if(ev === 'kev') return 1.60e-16;
+      if(ev === 'mev') return 1.60e-13;
+    }
+    var p0 = s.charAt(0);
+    if(p0 !== 'µ' && p0 !== 'μ' && list.indexOf(normalizeGuess(s)) !== -1) return 1;
+    var p = p0;
+    if(p === 'µ' || p === 'μ') return list.indexOf(normalizeGuess(s.slice(1))) !== -1 ? 1e-6 : null;
+    if(UNIT_PREFIX[p] && list.indexOf(normalizeGuess(s.slice(1))) !== -1) return UNIT_PREFIX[p];
+    return null;
+  }
+  function closeEnough(typed, correct){
+    return !isNaN(typed) && Math.abs(typed - correct) <= 0.02*Math.abs(correct);
+  }
+
+  function buildFormulaTopic(cfg){
+    var id = cfg.idSuffix;
+    var panel = document.querySelector('.topic-panel[data-topic="'+cfg.dataTopic+'"]');
+    function colorOf(k){ return isDarkMode() ? cfg.CLR[k].dark : cfg.CLR[k].light; }
+    function fmtVal(k, v){
+      if(cfg.fmt){ var c = cfg.fmt(k, v); if(c != null) return c; }
+      return typeof v === 'number' ? sig3(v) : v;
+    }
+    var allowEv = !cfg.noEvAnswer;
+    function fOk(list, s){ return typeof list === 'function' ? !!list(s) : list.indexOf(s) !== -1; }
+    function scenarioVal(k, v){
+      if(cfg.scenarioFmt){ var custom = cfg.scenarioFmt(k, v); if(custom != null) return custom; }
+      return fmtVal(k, v) + ' ' + cfg.UNIT[k];
+    }
+    function identifyFieldOk(key, field, raw){
+      if(field === 'unit') return unitScale(cfg.UNIT_ALIASES[key], raw, allowEv) !== null;
+      var list = field === 'name' ? cfg.NAME_ALIASES[key] : cfg.SYMBOL_ALIASES[key];
+      return list.map(normalizeGuess).indexOf(normalizeGuess(raw)) !== -1;
+    }
+
+    var FIELD_MODE = 'learner';
+    var score = 0, asked = 0;
+    var ROUND_SIZE = 6;
+    var current = null;
+
+    function newProblem(){
+      var target = pick(cfg.targets);
+      var values = cfg.generate(target);
+      var givenKeys = cfg.keys.filter(function(k){ return k !== target; });
+      var scenario = pick(cfg.scenarios[target]);
+      givenKeys.forEach(function(k){
+        scenario = scenario.split('{'+k+'}').join(scenarioVal(k, values[k]));
+      });
+      if(cfg.tokens){
+        var tk = cfg.tokens(values);
+        Object.keys(tk).forEach(function(n){ scenario = scenario.split('{'+n+'}').join(tk[n]); });
+      }
+      current = { target: target, values: values, correct: values[target], scenario: scenario };
+      renderProblem();
+    }
+
+    function renderProblem(){
+      var card = document.getElementById('problemCard-'+id);
+      var t = current.target;
+      var givenKeys = cfg.keys.filter(function(k){ return k !== t; });
+
+      var learnerFactsHtml = givenKeys.map(function(k){
+        return '<span class="fact-chip" style="color:'+colorOf(k)+';border-color:'+colorOf(k)+'">'
+          + cfg.LABEL[k] + ' = ' + fmtVal(k, current.values[k]) + ' ' + cfg.UNIT[k] + '</span>';
+      }).join('');
+
+      var factGuessHtml = '';
+      if(FIELD_MODE === 'confident'){
+        factGuessHtml = '<div class="fact-guess-grid">' + givenKeys.map(function(k){
+          return '<div class="fact-guess">' +
+            '<span class="fact-value-chip">' + fmtVal(k, current.values[k]) + ' ' + cfg.UNIT[k] + '</span>' +
+            '<div class="id-grid id-grid-2">' +
+              '<div class="id-field"><label>Name</label><input class="fact-guess-input" data-fact-key="'+k+'" data-fact-guess-field="name" autocomplete="off" spellcheck="false" placeholder="name"></div>' +
+              '<div class="id-field"><label>Symbol</label>' + buildGreekInputHtml('class="fact-guess-input" data-fact-key="'+k+'" data-fact-guess-field="symbol"', 'symbol') + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>';
+      }
+
+      var factsRowHtml = '';
+      if(FIELD_MODE !== 'expert'){
+        var findHtml = '<span class="find-chip" style="color:'+colorOf(t)+';border-color:'+colorOf(t)+'">Find: '
+          + cfg.LABEL[t] + ' (' + cfg.NAME[t] + ')</span>';
+        factsRowHtml = '<div class="facts-row">' + (FIELD_MODE === 'learner' ? learnerFactsHtml : '') + findHtml + '</div>';
+      }
+
+      var targetIdHtml = '';
+      var knownFactsHtml = '';
+      if(FIELD_MODE === 'expert'){
+        targetIdHtml =
+          '<div class="id-block">' +
+            '<p class="id-block-label">What are you trying to find?</p>' +
+            '<div class="id-grid id-grid-3">' +
+              '<div class="id-field"><label>Name</label><input class="target-id-input" data-target-field="name" autocomplete="off" spellcheck="false"></div>' +
+              '<div class="id-field"><label>Symbol</label>' + buildGreekInputHtml('class="target-id-input" data-target-field="symbol"', '') + '</div>' +
+              '<div class="id-field"><label>Unit</label><input class="target-id-input" data-target-field="unit" autocomplete="off" spellcheck="false"></div>' +
+            '</div>' +
+          '</div>';
+        knownFactsHtml =
+          '<div class="id-block">' +
+            '<p class="id-block-label">What do you know? (write down every fact from the question)</p>' +
+            givenKeys.map(function(k, idx){
+              return '<div class="known-fact-block">' +
+                '<p class="known-fact-heading">Fact ' + (idx+1) + '</p>' +
+                '<div class="id-grid id-grid-4">' +
+                  '<div class="id-field"><label>Value</label><input class="known-fact-input" data-fact-key="'+k+'" data-fact-field="value" autocomplete="off" inputmode="decimal" placeholder="0.00"></div>' +
+                  '<div class="id-field"><label>Name</label><input class="known-fact-input" data-fact-key="'+k+'" data-fact-field="name" autocomplete="off" spellcheck="false"></div>' +
+                  '<div class="id-field"><label>Symbol</label>' + buildGreekInputHtml('class="known-fact-input" data-fact-key="'+k+'" data-fact-field="symbol"', '') + '</div>' +
+                  '<div class="id-field"><label>Unit</label><input class="known-fact-input" data-fact-key="'+k+'" data-fact-field="unit" autocomplete="off" spellcheck="false"></div>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      }
+
+      var origFormulaHtml, formulaFieldHtml;
+      var hint = 'Use × or * for multiply, ÷ or / for divide, ^ for a power (n^2). The Greek button has λ, φ and Δ. Type Ek for Eₖ, f0 for f₀ and En for Eₙ.';
+
+      if(FIELD_MODE === 'learner'){
+        var sheetOptHtml = '<option value="">— choose —</option>' + shuffle(cfg.formulaSheetOptions).map(function(o){
+          return '<option value="'+o+'">'+o+'</option>';
+        }).join('');
+        origFormulaHtml =
+          '<div class="field-row">' +
+            '<label>Which formula from your sheet applies here?</label>' +
+            '<select id="origFormulaInput-'+id+'">'+sheetOptHtml+'</select>' +
+            '<p class="field-hint">AS91525 is assessed inside school, so your task gives you these relationships and constants. You still have to pick the right one, same as here.</p>' +
+          '</div>';
+        var choiceOpts = shuffle(cfg.formulaChoices[t].slice());
+        var choiceOptHtml = '<option value="">— choose —</option>' + choiceOpts.map(function(o){ return '<option value="'+o+'">'+o+'</option>'; }).join('');
+        formulaFieldHtml =
+          '<div class="field-row">' +
+            '<label>Rearranged formula</label>' +
+            '<select id="formulaInput-'+id+'">'+choiceOptHtml+'</select>' +
+          '</div>';
+      } else {
+        origFormulaHtml =
+          '<div class="field-row">' +
+            '<label>Original formula (before rearranging)</label>' +
+            buildFormulaInputHtml('origFormulaInput-'+id, '') +
+            '<p class="field-hint">Write it exactly as printed on your formula sheet.</p>' +
+          '</div>';
+        formulaFieldHtml =
+          '<div class="field-row">' +
+            '<label>Rearranged formula (write it before you substitute, or type &quot;same&quot; if it is already in the right order)</label>' +
+            buildFormulaInputHtml('formulaInput-'+id, FIELD_MODE === 'confident' ? 'e.g. '+cfg.formulaCorrectDisplay[t] : '') +
+            '<p class="field-hint">' + hint + '</p>' +
+          '</div>';
+      }
+
+      card.innerHTML =
+        '<p class="problem-text">' + current.scenario + '</p>' +
+        factsRowHtml +
+        targetIdHtml +
+        knownFactsHtml +
+        factGuessHtml +
+        origFormulaHtml +
+        formulaFieldHtml +
+        '<div class="field-row">' +
+          '<label>Working (optional, show your substitution)</label>' +
+          '<input id="workingInput-'+id+'" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 6.63 × 10^-34 × 5.00 × 10^14">' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<label>Your answer</label>' +
+          '<div class="answer-row">' +
+            '<input id="answerInput-'+id+'" class="answer-value-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">' +
+            '<input id="answerUnitInput-'+id+'" class="answer-unit-input" type="text" autocomplete="off" spellcheck="false" placeholder="unit">' +
+            buildCalculatorHtml() +
+          '</div>' +
+          '<p class="field-hint">Powers of ten: type 3.31e-19 or 3.31×10^-19. Energy in J can also be answered in eV; nm is fine for wavelength.</p>' +
+        '</div>' +
+        '<div class="actions-row">' +
+          '<button class="check-btn" id="checkBtn-'+id+'" type="button">Check</button>' +
+          '<span class="feedback" id="feedback-'+id+'" aria-live="polite"></span>' +
+        '</div>';
+
+      document.getElementById('checkBtn-'+id).addEventListener('click', checkAnswer);
+      card.querySelectorAll('input').forEach(function(el){
+        el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); checkAnswer(); } });
+      });
+      wireGreekPopups(card);
+      wireCalculator(card);
+
+      var focusEl = card.querySelector('.target-id-input') || card.querySelector('.fact-guess-input') || document.getElementById('origFormulaInput-'+id);
+      focusEl.focus();
+    }
+
+    function checkAnswer(){
+      var t = current.target;
+      var card = document.getElementById('problemCard-'+id);
+      var origFormulaEl = document.getElementById('origFormulaInput-'+id);
+      var formulaEl = document.getElementById('formulaInput-'+id);
+      var answerEl = document.getElementById('answerInput-'+id);
+      var answerUnitEl = document.getElementById('answerUnitInput-'+id);
+      var feedback = document.getElementById('feedback-'+id);
+      var checkBtn = document.getElementById('checkBtn-'+id);
+
+      var allOk = true, message = '';
+      function mark(el, ok){ el.classList.remove('ok','bad'); el.classList.add(ok ? 'ok' : 'bad'); }
+
+      var factGuessEls = card.querySelectorAll('.fact-guess-input');
+      if(factGuessEls.length){
+        var factsOk = true;
+        factGuessEls.forEach(function(el){
+          var ok = identifyFieldOk(el.getAttribute('data-fact-key'), el.getAttribute('data-fact-guess-field'), el.value);
+          mark(el, ok);
+          if(!ok) factsOk = false;
+        });
+        if(!factsOk){ allOk = false; message = message || 'Check which value is which fact, one or more is not right yet.'; }
+      }
+
+      var targetIdEls = card.querySelectorAll('.target-id-input');
+      if(targetIdEls.length){
+        var targetIdOk = true;
+        targetIdEls.forEach(function(el){
+          var ok = identifyFieldOk(t, el.getAttribute('data-target-field'), el.value);
+          mark(el, ok);
+          if(!ok) targetIdOk = false;
+        });
+        if(!targetIdOk){ allOk = false; message = message || 'Check the name, symbol and unit of what you are finding.'; }
+      }
+
+      var knownFactEls = card.querySelectorAll('.known-fact-input');
+      if(knownFactEls.length){
+        var knownFactsOk = true;
+        knownFactEls.forEach(function(el){
+          var k = el.getAttribute('data-fact-key');
+          var field = el.getAttribute('data-fact-field');
+          var ok;
+          if(field === 'value'){
+            var unitEl = card.querySelector('.known-fact-input[data-fact-key="'+k+'"][data-fact-field="unit"]');
+            var scale = unitScale(cfg.UNIT_ALIASES[k], unitEl ? unitEl.value : '', allowEv) || 1;
+            ok = closeEnough(normalizeNumber(el.value) * scale, current.values[k]);
+          } else {
+            ok = identifyFieldOk(k, field, el.value);
+          }
+          mark(el, ok);
+          if(!ok) knownFactsOk = false;
+        });
+        if(!knownFactsOk){ allOk = false; message = message || 'One of your known facts (value, name, symbol or unit) is not right yet.'; }
+      }
+
+      var origOk = fOk(cfg.formulaOriginalOk, normalizeFormulaGeneric(origFormulaEl.value));
+      mark(origFormulaEl, origOk);
+      if(!origOk){ allOk = false; message = message || 'That is not the formula that applies here, check your sheet again.'; }
+
+      var formulaRaw = formulaEl.value.trim().toLowerCase() === 'same' ? origFormulaEl.value : formulaEl.value;
+      var formulaOk = fOk(cfg.formulaOk[t], normalizeFormulaGeneric(formulaRaw));
+      mark(formulaEl, formulaOk);
+      if(!formulaOk){ allOk = false; message = message || 'The rearranged formula is not quite right yet, try again.'; }
+
+      var unitScaleUsed = unitScale(cfg.UNIT_ALIASES[t], answerUnitEl.value, allowEv);
+      var answerOk = closeEnough(normalizeNumber(answerEl.value) * (unitScaleUsed || 1), current.correct);
+      mark(answerEl, answerOk);
+      if(!answerOk){ allOk = false; message = message || 'Not quite, check your substitution (and your powers of ten) and try again.'; }
+
+      mark(answerUnitEl, unitScaleUsed !== null);
+      if(unitScaleUsed === null){ allOk = false; message = message || 'Do not forget to write the unit, check it matches your answer.'; }
+
+      asked++;
+      if(answerOk && unitScaleUsed !== null){
+        score++;
+        document.getElementById('scoreBadge-'+id).innerHTML = '<b>'+score+'</b> / '+ROUND_SIZE+' correct this round';
+        checkBtn.disabled = true;
+        var correctModal = document.getElementById('correctModal');
+        if(allOk){
+          correctModal.hidden = false;
+          setTimeout(function(){
+            correctModal.hidden = true;
+            if(asked >= ROUND_SIZE){ showRoundDone(); } else { newProblem(); }
+          }, 1000);
+        } else {
+          feedback.textContent = 'Answer and unit correct — but check the step(s) marked in red before your next one.';
+          setTimeout(function(){
+            if(asked >= ROUND_SIZE){ showRoundDone(); } else { newProblem(); }
+          }, 2200);
+        }
+      } else {
+        feedback.textContent = message;
+        asked--;
+      }
+    }
+
+    function showRoundDone(){
+      var modal = document.getElementById('roundDoneModal');
+      var title = document.getElementById('roundDoneTitle');
+      var summary = document.getElementById('roundDoneSummary');
+      var btn = document.getElementById('roundDoneBtn');
+      if(score === ROUND_SIZE){
+        title.textContent = "Perfect round!";
+        summary.textContent = "All " + ROUND_SIZE + " correct in this mode.";
+      } else {
+        title.textContent = "Round complete";
+        summary.textContent = score + " out of " + ROUND_SIZE + " correct. Have another go to lock it in.";
+      }
+      btn.onclick = function(){ modal.hidden = true; startRound(); };
+      modal.hidden = false;
+      btn.focus();
+    }
+
+    function startRound(){
+      score = 0; asked = 0;
+      document.getElementById('scoreBadge-'+id).innerHTML = '<b>0</b> / '+ROUND_SIZE+' correct this round';
+      newProblem();
+    }
+
+    document.getElementById('newRoundBtn-'+id).addEventListener('click', startRound);
+
+    var modeButtons = panel.querySelectorAll('.mode-btn');
+    function updateModeButtons(){
+      modeButtons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-mode') === FIELD_MODE); });
+    }
+    modeButtons.forEach(function(b){
+      b.addEventListener('click', function(){
+        var m = b.getAttribute('data-mode');
+        if(m === FIELD_MODE) return;
+        FIELD_MODE = m;
+        updateModeButtons();
+        startRound();
+      });
+    });
+    updateModeButtons();
+
+    window.formulaLabTopics = window.formulaLabTopics || [];
+    window.formulaLabTopics.push(startRound);
+    startRound();
+  }
+</script>
+<script>
+function capPerms(factors){
+  if(factors.length <= 1) return [factors.join('')];
+  var out = [];
+  factors.forEach(function(f, i){
+    var rest = factors.slice(0, i).concat(factors.slice(i+1));
+    capPerms(rest).forEach(function(r){ out.push(f + r); });
+  });
+  return out;
+}
+</script>
+<script>
+// ---------------------------------------------------------------
+// AS91525 Modern Physics, Achieved scope (built 2026-12-17).
+// AS91525 is an INTERNAL standard: the school's task gives students the
+// relationships and constants. The NZQA "examples of relationships" are
+// E = hf, hf = φ + Ek, ΔE = Δmc², En = -hcR/n², 1/λ = R(1/S² - 1/L²).
+// Achieved = one process, a simple rearrangement at most, data directly
+// usable. So every topic here is a single step; anything that chains two
+// formulae (eg λ -> f -> E) is Merit and left out.
+// ---------------------------------------------------------------
+var MP_H = 6.63e-34, MP_C = 3.00e8, MP_R = 1.097e7, MP_EV = 1.60e-19;
+var H_TEXT = ' (h = 6.63 × 10⁻³⁴ J s)';
+var C_TEXT = ' (c = 3.00 × 10⁸ m s⁻¹)';
+var MP_SHEET = [
+  'E = hf', 'c = fλ', 'hf = φ + Eₖ', 'φ = hf₀',
+  'E(J) = E(eV) × 1.60 × 10⁻¹⁹', 'Eₙ = −hcR ÷ n²', '1/λ = R(1/S² − 1/L²)',
+  'ΔE = E(upper) − E(lower)', 'ΔE = Δmc²', 'Δm = m(nucleons) − m(nucleus)',
+  'Eₖ = qV', 'E(ion) = 0 − Eₙ', 'ΔE/A = ΔE ÷ A'
+];
+var MP_UNITS = {
+  f: ['hz', 'hertz'],
+  E: ['j', 'joule', 'joules'],
+  lam: ['m', 'metre', 'metres', 'meter', 'meters'],
+  eV: ['ev', 'electronvolt', 'electronvolts'],
+  kg: ['kg', 'kilogram', 'kilograms'],
+  u: ['u', 'amu', 'atomicmassunit', 'atomicmassunits'],
+  none: ['', 'none', 'nounit', 'nounits', '-']
+};
+function mpColor(light, dark){ return { light: light, dark: dark }; }
+// Round a given value to 3 s.f. so the target is worked out from exactly
+// what the student sees, not from hidden extra digits.
+function r3(v){ return Number(v.toPrecision(3)); }
+// Formulae are written here the way they read on the sheet, then run
+// through the same normaliser as typed answers; "n2" for "n^2" also passes.
+function F(list){
+  var out = [];
+  list.forEach(function(s){
+    var n = normalizeFormulaGeneric(s);
+    out.push(n);
+    if(n.indexOf('^2') !== -1) out.push(n.split('^2').join('2'));
+  });
+  return out;
+}
+var MP_METALS = [
+  { name:'sodium', eV:2.28 }, { name:'potassium', eV:2.30 }, { name:'caesium', eV:2.10 },
+  { name:'calcium', eV:2.87 }, { name:'magnesium', eV:3.68 }, { name:'zinc', eV:4.33 },
+  { name:'copper', eV:4.70 }, { name:'lithium', eV:2.90 }
+];
+</script>
+
+<script>
+(function(){
+  "use strict";
+  buildFormulaTopic({
+    idSuffix: 'photon', dataTopic: 'photon',
+    keys: ['f','E'], targets: ['E','f'],
+    CLR: { f: mpColor('#2B6CB0','#7FB2E8'), E: mpColor('#B0562B','#E8A67F') },
+    LABEL: { f:'f', E:'E' },
+    NAME: { f:'frequency', E:'photon energy' },
+    UNIT: { f:'Hz', E:'J' },
+    NAME_ALIASES: { f: ['frequency'], E: ['energy', 'photon energy', 'energy of a photon', 'energy of photon'] },
+    SYMBOL_ALIASES: { f: ['f'], E: ['e'] },
+    UNIT_ALIASES: { f: MP_UNITS.f, E: MP_UNITS.E },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(['E = hf', 'E = fh']),
+    formulaOk: { E: F(['E = hf', 'E = fh']), f: F(['f = E ÷ h']) },
+    formulaCorrectDisplay: { E: 'E = hf', f: 'f = E ÷ h' },
+    formulaChoices: {
+      E: ['E = hf', 'E = h ÷ f', 'E = f ÷ h'],
+      f: ['f = E ÷ h', 'f = Eh', 'f = h ÷ E']
+    },
+    scenarios: {
+      E: [
+        "A laser pointer emits light with a frequency of {f}. Calculate the energy of one photon of this light." + H_TEXT,
+        "Ultraviolet light from a sunbed has a frequency of {f}. Calculate the energy carried by each photon." + H_TEXT,
+        "A hydrogen atom emits a photon of frequency {f}. Calculate the energy of the photon." + H_TEXT,
+        "Light of frequency {f} is shone onto a metal plate. Calculate the energy of each photon arriving at the plate." + H_TEXT
+      ],
+      f: [
+        "A photon has an energy of {E}. Calculate its frequency." + H_TEXT,
+        "When an electron drops to a lower energy level it emits a photon with an energy of {E}. Calculate the frequency of the photon." + H_TEXT,
+        "Each photon from a lamp carries {E} of energy. Calculate the frequency of the light." + H_TEXT
+      ]
+    },
+    generate: function(t){
+      var f = pick([4.57e14, 5.00e14, 5.45e14, 6.17e14, 6.91e14, 7.31e14, 1.00e15, 1.50e15, 2.47e15, 3.08e15]);
+      if(t === 'f'){ var E = r3(MP_H*f); return { E: E, f: E/MP_H }; }
+      return { f: f, E: MP_H*f };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  buildFormulaTopic({
+    idSuffix: 'cfl', dataTopic: 'cfl',
+    keys: ['lam','f'], targets: ['f','lam'],
+    CLR: { lam: mpColor('#1B8A6B','#5FD1AC'), f: mpColor('#2B6CB0','#7FB2E8') },
+    LABEL: { lam:'λ', f:'f' },
+    NAME: { lam:'wavelength', f:'frequency' },
+    UNIT: { lam:'m', f:'Hz' },
+    NAME_ALIASES: { lam: ['wavelength'], f: ['frequency'] },
+    SYMBOL_ALIASES: { lam: ['λ', 'lambda', 'l'], f: ['f'] },
+    UNIT_ALIASES: { lam: MP_UNITS.lam, f: MP_UNITS.f },
+    scenarioFmt: function(k, v){ return k === 'lam' ? sig3(v*1e9) + ' nm' : null; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(['c = fλ', 'c = λf', 'v = fλ', 'v = λf']),
+    formulaOk: { f: F(['f = c ÷ λ', 'f = v ÷ λ']), lam: F(['λ = c ÷ f', 'λ = v ÷ f']) },
+    formulaCorrectDisplay: { f: 'f = c ÷ λ', lam: 'λ = c ÷ f' },
+    formulaChoices: {
+      f: ['f = c ÷ λ', 'f = cλ', 'f = λ ÷ c'],
+      lam: ['λ = c ÷ f', 'λ = cf', 'λ = f ÷ c']
+    },
+    scenarios: {
+      f: [
+        "Red light from a hydrogen lamp has a wavelength of {lam}. Calculate its frequency." + C_TEXT,
+        "A spectral line in the Balmer series has a wavelength of {lam}. Calculate the frequency of this light." + C_TEXT,
+        "A photon has a wavelength of {lam}. Calculate its frequency." + C_TEXT
+      ],
+      lam: [
+        "A photon has a frequency of {f}. Calculate its wavelength." + C_TEXT,
+        "Light of frequency {f} is emitted by an excited atom. Calculate the wavelength of this light." + C_TEXT,
+        "A spectral line has a frequency of {f}. Calculate its wavelength." + C_TEXT
+      ]
+    },
+    generate: function(t){
+      var lam = pick([122, 103, 410, 434, 486, 589, 633, 656, 1875, 1282]) * 1e-9;
+      if(t === 'lam'){ var f = r3(MP_C/lam); return { f: f, lam: MP_C/f }; }
+      return { lam: lam, f: MP_C/lam };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Electronvolt conversion. Free-typed formulae vary a lot here, so the
+  // check is a pattern rather than a list: J = eV × 1.6 × 10^-19, or
+  // eV = J ÷ 1.6 × 10^-19, in any of the usual ways of writing the factor.
+  var FACT = /1\.60?(e|x?10\^)\(?-19\)?/;
+  function toJ(s){
+    var p = s.split('='); if(p.length !== 2) return false;
+    return /^(e\(?j\)?|j|e)$/.test(p[0]) && FACT.test(p[1]) && /ev/.test(p[1]) && p[1].indexOf('/') === -1;
+  }
+  function toEv(s){
+    var p = s.split('='); if(p.length !== 2) return false;
+    return /^(e\(?ev\)?|ev|e)$/.test(p[0]) && /^(e\(?j\)?|j|e)\//.test(p[1]) && /\/\(?1\.60?(e|x?10\^)\(?-19\)?\)?$/.test(p[1]);
+  }
+  buildFormulaTopic({
+    idSuffix: 'ev', dataTopic: 'ev',
+    keys: ['eV','J'], targets: ['J','eV'],
+    noEvAnswer: true,
+    CLR: { eV: mpColor('#8A5A1B','#D1A05F'), J: mpColor('#B0562B','#E8A67F') },
+    LABEL: { eV:'E', J:'E' },
+    NAME: { eV:'energy in electronvolts', J:'energy in joules' },
+    UNIT: { eV:'eV', J:'J' },
+    NAME_ALIASES: { eV: ['energy', 'energy in ev', 'energy in electronvolts', 'energy in electron volts'], J: ['energy', 'energy in j', 'energy in joules'] },
+    SYMBOL_ALIASES: { eV: ['e', 'e(ev)', 'eev'], J: ['e', 'e(j)', 'ej'] },
+    UNIT_ALIASES: { eV: MP_UNITS.eV, J: MP_UNITS.E },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: function(s){ return toJ(s) || toEv(s); },
+    formulaOk: { J: toJ, eV: toEv },
+    formulaCorrectDisplay: { J: 'E(J) = E(eV) × 1.60 × 10⁻¹⁹', eV: 'E(eV) = E(J) ÷ (1.60 × 10⁻¹⁹)' },
+    formulaChoices: {
+      J: ['E(J) = E(eV) × 1.60 × 10⁻¹⁹', 'E(J) = E(eV) ÷ (1.60 × 10⁻¹⁹)', 'E(J) = 1.60 × 10⁻¹⁹ ÷ E(eV)'],
+      eV: ['E(eV) = E(J) ÷ (1.60 × 10⁻¹⁹)', 'E(eV) = E(J) × 1.60 × 10⁻¹⁹', 'E(eV) = 1.60 × 10⁻¹⁹ ÷ E(J)']
+    },
+    scenarios: {
+      J: [
+        "The ground state of hydrogen is {eV} below the ionisation level. Convert {eV} to joules. (1 eV = 1.60 × 10⁻¹⁹ J)",
+        "A photon of red light carries {eV} of energy. Express this energy in joules. (1 eV = 1.60 × 10⁻¹⁹ J)",
+        "The work function of a metal is {eV}. Convert this to joules. (1 eV = 1.60 × 10⁻¹⁹ J)"
+      ],
+      eV: [
+        "A photon has an energy of {J}. Express this energy in electronvolts. (1 eV = 1.60 × 10⁻¹⁹ J)",
+        "An electron needs {J} to escape from a metal surface. Convert this to electronvolts. (1 eV = 1.60 × 10⁻¹⁹ J)",
+        "An electron loses {J} when it drops to a lower energy level. Express this in eV. (1 eV = 1.60 × 10⁻¹⁹ J)"
+      ]
+    },
+    generate: function(t){
+      var eV = pick([1.89, 2.10, 2.28, 2.55, 3.40, 4.33, 10.2, 12.1, 13.6, 1.51]);
+      if(t === 'eV'){ var J = r3(eV*MP_EV); return { J: J, eV: J/MP_EV }; }
+      return { eV: eV, J: eV*MP_EV };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  buildFormulaTopic({
+    idSuffix: 'workfn', dataTopic: 'workfn',
+    keys: ['f0','phi'], targets: ['phi','f0'],
+    CLR: { f0: mpColor('#2B6CB0','#7FB2E8'), phi: mpColor('#6B2BB0','#B27FE8') },
+    LABEL: { f0:'f₀', phi:'φ' },
+    NAME: { f0:'threshold frequency', phi:'work function' },
+    UNIT: { f0:'Hz', phi:'J' },
+    NAME_ALIASES: { f0: ['threshold frequency', 'threshold', 'cut off frequency', 'cutoff frequency', 'minimum frequency'], phi: ['work function'] },
+    SYMBOL_ALIASES: { f0: ['f0', 'fo', 'ft'], phi: ['φ', 'ϕ', 'phi', 'w', 'w0'] },
+    UNIT_ALIASES: { f0: MP_UNITS.f, phi: MP_UNITS.E },
+    tokens: function(v){ return { metal: v.metal, Metal: v.metal.charAt(0).toUpperCase() + v.metal.slice(1) }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(['φ = hf₀', 'φ = f₀h']),
+    formulaOk: { phi: F(['φ = hf₀', 'φ = f₀h']), f0: F(['f₀ = φ ÷ h']) },
+    formulaCorrectDisplay: { phi: 'φ = hf₀', f0: 'f₀ = φ ÷ h' },
+    formulaChoices: {
+      phi: ['φ = hf₀', 'φ = h ÷ f₀', 'φ = f₀ ÷ h'],
+      f0: ['f₀ = φ ÷ h', 'f₀ = φh', 'f₀ = h ÷ φ']
+    },
+    scenarios: {
+      phi: [
+        "The threshold frequency of {metal} is {f0}. Calculate the work function of {metal}." + H_TEXT,
+        "Electrons are only released from a {metal} plate if the light has a frequency of at least {f0}. Calculate the work function of {metal}." + H_TEXT,
+        "{Metal} has a threshold frequency of {f0}. Calculate the minimum energy needed to release an electron from its surface." + H_TEXT
+      ],
+      f0: [
+        "{Metal} has a work function of {phi}. Calculate its threshold frequency." + H_TEXT,
+        "The work function of {metal} is {phi}. Calculate the lowest frequency of light that will release electrons from it." + H_TEXT,
+        "A {metal} plate has a work function of {phi}. Calculate the threshold frequency for the plate." + H_TEXT
+      ]
+    },
+    generate: function(t){
+      var m = pick(MP_METALS);
+      var phi = r3(m.eV*MP_EV);
+      if(t === 'phi'){ var f0 = r3(phi/MP_H); return { metal: m.name, f0: f0, phi: MP_H*f0 }; }
+      return { metal: m.name, phi: phi, f0: phi/MP_H };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  buildFormulaTopic({
+    idSuffix: 'photo', dataTopic: 'photo',
+    keys: ['f','phi','Ek'], targets: ['Ek','phi','f'],
+    CLR: { f: mpColor('#2B6CB0','#7FB2E8'), phi: mpColor('#6B2BB0','#B27FE8'), Ek: mpColor('#1E7A46','#5FCB8C') },
+    LABEL: { f:'f', phi:'φ', Ek:'Eₖ' },
+    NAME: { f:'frequency', phi:'work function', Ek:'maximum kinetic energy' },
+    UNIT: { f:'Hz', phi:'J', Ek:'J' },
+    NAME_ALIASES: {
+      f: ['frequency'],
+      phi: ['work function'],
+      Ek: ['kinetic energy', 'maximum kinetic energy', 'max kinetic energy', 'ek', 'kinetic energy of electron', 'kinetic energy of the electrons']
+    },
+    SYMBOL_ALIASES: { f: ['f'], phi: ['φ', 'ϕ', 'phi', 'w', 'w0'], Ek: ['ek', 'ekmax', 'ke', 'kemax', 'k'] },
+    UNIT_ALIASES: { f: MP_UNITS.f, phi: MP_UNITS.E, Ek: MP_UNITS.E },
+    tokens: function(v){ return { metal: v.metal, Metal: v.metal.charAt(0).toUpperCase() + v.metal.slice(1) }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(['hf = φ + Eₖ', 'hf = Eₖ + φ', 'fh = φ + Eₖ', 'fh = Eₖ + φ']),
+    formulaOk: {
+      Ek: F(['Eₖ = hf − φ', 'Eₖ = fh − φ', 'Eₖ = −φ + hf']),
+      phi: F(['φ = hf − Eₖ', 'φ = fh − Eₖ', 'φ = −Eₖ + hf']),
+      f: F(['f = (φ + Eₖ) ÷ h', 'f = (Eₖ + φ) ÷ h'])
+    },
+    formulaCorrectDisplay: { Ek: 'Eₖ = hf − φ', phi: 'φ = hf − Eₖ', f: 'f = (φ + Eₖ) ÷ h' },
+    formulaChoices: {
+      Ek: ['Eₖ = hf − φ', 'Eₖ = hf + φ', 'Eₖ = φ − hf'],
+      phi: ['φ = hf − Eₖ', 'φ = hf + Eₖ', 'φ = Eₖ − hf'],
+      f: ['f = (φ + Eₖ) ÷ h', 'f = (Eₖ − φ) ÷ h', 'f = h(φ + Eₖ)']
+    },
+    scenarios: {
+      Ek: [
+        "Light of frequency {f} shines on a {metal} surface, which has a work function of {phi}. Calculate the maximum kinetic energy of the electrons released." + H_TEXT,
+        "A {metal} plate (work function {phi}) is lit with light of frequency {f}. Calculate the maximum kinetic energy of the photoelectrons." + H_TEXT,
+        "Photons of frequency {f} hit a metal with a work function of {phi}. Calculate the greatest kinetic energy an emitted electron can have." + H_TEXT
+      ],
+      phi: [
+        "When light of frequency {f} shines on a metal, the fastest photoelectrons have a kinetic energy of {Ek}. Calculate the work function of the metal." + H_TEXT,
+        "Light of frequency {f} releases electrons from a metal plate with a maximum kinetic energy of {Ek}. Calculate the work function of the plate." + H_TEXT
+      ],
+      f: [
+        "A metal has a work function of {phi}. Light shone on it releases electrons with a maximum kinetic energy of {Ek}. Calculate the frequency of the light." + H_TEXT,
+        "Electrons leave a {metal} surface (work function {phi}) with a maximum kinetic energy of {Ek}. Calculate the frequency of the light used." + H_TEXT
+      ]
+    },
+    generate: function(t){
+      var m = pick(MP_METALS);
+      var phi = r3(m.eV*MP_EV);
+      var f = r3(phi/MP_H * pick([1.2, 1.4, 1.5, 1.8, 2.0, 2.5]));
+      var Ek = r3(MP_H*f - phi);
+      if(t === 'Ek') return { metal: m.name, f: f, phi: phi, Ek: MP_H*f - phi };
+      if(t === 'phi') return { metal: m.name, f: f, Ek: Ek, phi: MP_H*f - Ek };
+      return { metal: m.name, phi: phi, Ek: Ek, f: (phi + Ek)/MP_H };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var num = capPerms(['h','c','R']);
+  var okEn = [];
+  num.forEach(function(p){
+    ['Eₙ','E'].forEach(function(l){
+      okEn.push(l+' = −'+p+' ÷ n²', l+' = −('+p+') ÷ n²', l+' = −('+p+' ÷ n²)', l+' = −'+p+'/n²');
+    });
+  });
+  var CONST_TEXT = ' (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, R = 1.097 × 10⁷ m⁻¹)';
+  buildFormulaTopic({
+    idSuffix: 'level', dataTopic: 'level',
+    keys: ['n','En'], targets: ['En'],
+    CLR: { n: mpColor('#8A5A1B','#D1A05F'), En: mpColor('#B02B6C','#E87FB2') },
+    LABEL: { n:'n', En:'Eₙ' },
+    NAME: { n:'energy level number', En:'energy of the level' },
+    UNIT: { n:'', En:'J' },
+    NAME_ALIASES: {
+      n: ['energy level', 'level', 'energy level number', 'level number', 'n', 'quantum number', 'principal quantum number', 'shell', 'orbit'],
+      En: ['energy', 'energy of level', 'energy of the level', 'energy level', 'energy of electron', 'electron energy']
+    },
+    SYMBOL_ALIASES: { n: ['n'], En: ['en', 'e'] },
+    UNIT_ALIASES: { n: MP_UNITS.none, En: MP_UNITS.E },
+    fmt: function(k, v){ return k === 'n' ? String(v) : null; },
+    scenarioFmt: function(k, v){ return k === 'n' ? String(v) : null; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(okEn),
+    formulaOk: { En: F(okEn) },
+    formulaCorrectDisplay: { En: 'Eₙ = −hcR ÷ n²' },
+    formulaChoices: { En: ['Eₙ = −hcR ÷ n²', 'Eₙ = −hcR × n²', 'Eₙ = −n² ÷ (hcR)'] },
+    scenarios: {
+      En: [
+        "Calculate the energy of an electron in the n = {n} energy level of a hydrogen atom." + CONST_TEXT,
+        "In the Bohr model, the electron in a hydrogen atom is in level n = {n}. Calculate its energy." + CONST_TEXT,
+        "Calculate the energy of energy level n = {n} in a hydrogen atom. Remember the energy is negative." + CONST_TEXT
+      ]
+    },
+    generate: function(){
+      var n = pick([1, 2, 3, 4, 5, 6]);
+      return { n: n, En: -MP_H*MP_C*MP_R/(n*n) };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Energy carried off by the photon = drop between two levels. Students
+  // name the levels all sorts of ways, so accept the common pairs, but only
+  // in the order higher minus lower.
+  var PAIRS = [['upper','lower'],['u','l'],['high','low'],['hi','lo'],['higher','lower'],['initial','final'],['i','f'],['l','s'],['2','1'],['top','bottom'],['outer','inner']];
+  var OK = [];
+  PAIRS.forEach(function(p){
+    ['deltae','e'].forEach(function(l){
+      OK.push(l+'=e('+p[0]+')-e('+p[1]+')', l+'=e'+p[0]+'-e'+p[1]);
+    });
+  });
+  function gapOk(s){ return OK.indexOf(s) !== -1; }
+  buildFormulaTopic({
+    idSuffix: 'gap', dataTopic: 'gap',
+    keys: ['Ehi','Elo','dE'], targets: ['dE'],
+    CLR: { Ehi: mpColor('#2B6CB0','#7FB2E8'), Elo: mpColor('#8A5A1B','#D1A05F'), dE: mpColor('#B0562B','#E8A67F') },
+    LABEL: { Ehi:'E(upper)', Elo:'E(lower)', dE:'ΔE' },
+    NAME: { Ehi:'energy of upper level', Elo:'energy of lower level', dE:'photon energy' },
+    UNIT: { Ehi:'eV', Elo:'eV', dE:'eV' },
+    NAME_ALIASES: {
+      Ehi: ['upper level', 'energy of upper level', 'higher level', 'starting level', 'initial energy', 'upper energy level'],
+      Elo: ['lower level', 'energy of lower level', 'final level', 'final energy', 'lower energy level'],
+      dE: ['photon energy', 'energy of photon', 'energy of the photon', 'energy difference', 'change in energy', 'energy gap']
+    },
+    SYMBOL_ALIASES: { Ehi: ['e(upper)', 'eupper', 'eu', 'e2', 'ei', 'el'], Elo: ['e(lower)', 'elower', 'el', 'e1', 'ef', 'es'], dE: ['δe', 'deltae', 'de', 'e'] },
+    UNIT_ALIASES: { Ehi: MP_UNITS.eV, Elo: MP_UNITS.eV, dE: MP_UNITS.eV },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: gapOk,
+    formulaOk: { dE: gapOk },
+    formulaCorrectDisplay: { dE: 'ΔE = E(upper) − E(lower)' },
+    formulaChoices: { dE: ['ΔE = E(upper) − E(lower)', 'ΔE = E(upper) + E(lower)', 'ΔE = E(upper) × E(lower)'] },
+    scenarios: {
+      dE: [
+        "An electron in a hydrogen atom drops from the {Ehi} level to the {Elo} level. Calculate the energy of the photon emitted, in eV.",
+        "The energy levels of an atom include {Ehi} and {Elo}. An electron falls from the {Ehi} level to the {Elo} level. Calculate the energy of the photon given out.",
+        "An electron moves down from an energy level of {Ehi} to one of {Elo}, emitting one photon. Calculate the photon energy in electronvolts.",
+        "A hydrogen atom absorbs a photon, lifting its electron from the {Elo} level to the {Ehi} level. Calculate the energy of the photon absorbed, in eV.",
+        "White light passes through hydrogen gas. A dark line appears where photons lift electrons from {Elo} to {Ehi}. Calculate the photon energy for this line, in eV."
+      ]
+    },
+    generate: function(){
+      var LV = [-13.6, -3.40, -1.51, -0.850, -0.544, -0.378];
+      var lo = Math.floor(Math.random()*4);
+      var hi = lo + 1 + Math.floor(Math.random()*(LV.length - lo - 1));
+      return { Ehi: LV[hi], Elo: LV[lo], dE: LV[hi] - LV[lo] };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var SERIES = { 1: 'Lyman (ultraviolet)', 2: 'Balmer (visible)', 3: 'Paschen (infrared)' };
+  var orig = ['1/λ = R(1/S² − 1/L²)', '1/λ = R × (1/S² − 1/L²)', '1 ÷ λ = R(1/S² − 1/L²)'];
+  var rear = orig.concat(['λ = 1 ÷ (R(1/S² − 1/L²))', 'λ = 1/(R(1/S² − 1/L²))', 'λ = 1 ÷ R(1/S² − 1/L²)']);
+  buildFormulaTopic({
+    idSuffix: 'rydberg', dataTopic: 'rydberg',
+    keys: ['S','L','lam'], targets: ['lam'],
+    CLR: { S: mpColor('#8A5A1B','#D1A05F'), L: mpColor('#6B2BB0','#B27FE8'), lam: mpColor('#1B8A6B','#5FD1AC') },
+    LABEL: { S:'S', L:'L', lam:'λ' },
+    NAME: { S:'series number (lower level)', L:'line number (upper level)', lam:'wavelength' },
+    UNIT: { S:'', L:'', lam:'m' },
+    NAME_ALIASES: {
+      S: ['series', 'series number', 'lower level', 's', 'final level', 'lower energy level'],
+      L: ['line', 'line number', 'upper level', 'l', 'initial level', 'higher level', 'upper energy level'],
+      lam: ['wavelength']
+    },
+    SYMBOL_ALIASES: { S: ['s'], L: ['l'], lam: ['λ', 'lambda'] },
+    UNIT_ALIASES: { S: MP_UNITS.none, L: MP_UNITS.none, lam: MP_UNITS.lam },
+    fmt: function(k, v){ return (k === 'S' || k === 'L') ? String(v) : null; },
+    scenarioFmt: function(k, v){ return (k === 'S' || k === 'L') ? String(v) : null; },
+    tokens: function(v){ return { series: SERIES[v.S] }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(orig),
+    formulaOk: { lam: F(rear) },
+    formulaCorrectDisplay: { lam: '1/λ = R(1/S² − 1/L²), then flip' },
+    formulaChoices: { lam: ['λ = 1 ÷ (R(1/S² − 1/L²))', 'λ = R(1/S² − 1/L²)', 'λ = R ÷ (1/S² − 1/L²)'] },
+    scenarios: {
+      lam: [
+        "In the {series} series, an electron in a hydrogen atom falls from level L = {L} to level S = {S}. Calculate the wavelength of the photon emitted. (R = 1.097 × 10⁷ m⁻¹)",
+        "A line in the hydrogen spectrum is produced when an electron drops from n = {L} to n = {S}, part of the {series} series. Calculate its wavelength. (R = 1.097 × 10⁷ m⁻¹)",
+        "Use the Rydberg formula to find the wavelength of the {series} line made by an electron moving from level {L} down to level {S} in hydrogen. (R = 1.097 × 10⁷ m⁻¹)"
+      ]
+    },
+    generate: function(){
+      var S = pick([1, 2, 2, 3]);
+      var L = S + pick([1, 2, 3, 4]);
+      return { S: S, L: L, lam: 1/(MP_R*(1/(S*S) - 1/(L*L))) };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var okE = [], okM = [];
+  ['ΔE','E'].forEach(function(l){
+    ['Δmc²','mc²','c²Δm','c²m','Δm × c²','m × c²'].forEach(function(r){ okE.push(l+' = '+r); });
+  });
+  ['Δm','m'].forEach(function(l){
+    ['ΔE ÷ c²','E ÷ c²'].forEach(function(r){ okM.push(l+' = '+r); });
+  });
+  buildFormulaTopic({
+    idSuffix: 'emc2', dataTopic: 'emc2',
+    keys: ['dm','E'], targets: ['E','dm'],
+    CLR: { dm: mpColor('#7A6B2B','#C9BF7F'), E: mpColor('#B0562B','#E8A67F') },
+    LABEL: { dm:'Δm', E:'ΔE' },
+    NAME: { dm:'mass defect', E:'energy released' },
+    UNIT: { dm:'kg', E:'J' },
+    NAME_ALIASES: {
+      dm: ['mass defect', 'mass deficit', 'change in mass', 'mass lost', 'mass difference', 'lost mass'],
+      E: ['energy', 'energy released', 'binding energy', 'change in energy', 'energy given out']
+    },
+    SYMBOL_ALIASES: { dm: ['δm', 'deltam', 'dm', 'm'], E: ['δe', 'deltae', 'de', 'e'] },
+    UNIT_ALIASES: { dm: MP_UNITS.kg, E: MP_UNITS.E },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(okE),
+    formulaOk: { E: F(okE), dm: F(okM) },
+    formulaCorrectDisplay: { E: 'ΔE = Δmc²', dm: 'Δm = ΔE ÷ c²' },
+    formulaChoices: {
+      E: ['ΔE = Δmc²', 'ΔE = Δm ÷ c²', 'ΔE = Δmc'],
+      dm: ['Δm = ΔE ÷ c²', 'Δm = ΔEc²', 'Δm = c² ÷ ΔE']
+    },
+    // Each mass belongs to its own real reaction (reviewer caught random
+    // pairings such as a helium defect ten times too big).
+    tokens: function(v){ return { ctx: v.ctx, Ctx: v.ctx.charAt(0).toUpperCase() + v.ctx.slice(1) }; },
+    scenarios: {
+      E: [
+        "{Ctx}, {dm} of mass is converted into energy. Calculate the energy released." + C_TEXT,
+        "{Ctx}, the mass lost is {dm}. Calculate the energy given out." + C_TEXT
+      ],
+      dm: [
+        "{Ctx}, {E} of energy is released. Calculate the mass converted into energy." + C_TEXT,
+        "{Ctx}, {E} is given out. How much mass is lost?" + C_TEXT
+      ]
+    },
+    generate: function(t){
+      var c = pick([
+        { ctx:'when a helium-4 nucleus forms from two protons and two neutrons', dm:5.05e-29 },
+        { ctx:'when an iron-56 nucleus forms from its protons and neutrons', dm:8.77e-28 },
+        { ctx:'in the fusion of a hydrogen-2 nucleus with a hydrogen-3 nucleus', dm:3.14e-29 },
+        { ctx:'in the fusion of two hydrogen-2 nuclei to make helium-3', dm:5.81e-30 },
+        { ctx:'when one uranium-235 nucleus undergoes fission', dm:3.56e-28 },
+        { ctx:'in the alpha decay of one uranium-238 nucleus', dm:7.59e-30 },
+        { ctx:'in the alpha decay of one radium-226 nucleus', dm:8.66e-30 }
+      ]);
+      if(t === 'dm'){ var E = r3(c.dm*MP_C*MP_C); return { ctx: c.ctx, E: E, dm: E/(MP_C*MP_C) }; }
+      return { ctx: c.ctx, dm: c.dm, E: c.dm*MP_C*MP_C };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Nucleon masses: proton 1.00728 u, neutron 1.00866 u. Nuclear masses
+  // are atomic masses minus the electrons.
+  var NUC = [
+    { name:'deuterium (hydrogen-2)', Z:1, N:1, mN:2.01355 },
+    { name:'helium-4', Z:2, N:2, mN:4.00151 },
+    { name:'lithium-7', Z:3, N:4, mN:7.01436 },
+    { name:'carbon-12', Z:6, N:6, mN:11.99671 },
+    { name:'oxygen-16', Z:8, N:8, mN:15.99053 },
+    { name:'iron-56', Z:26, N:30, mN:55.92067 },
+    { name:'uranium-235', Z:92, N:143, mN:234.99346 }
+  ];
+  var ok = F(['Δm = m(nucleons) − m(nucleus)', 'm = m(nucleons) − m(nucleus)', 'Δm = mnucleons − mnucleus', 'Δm = m(parts) − m(nucleus)', 'Δm = m(protons + neutrons) − m(nucleus)']);
+  buildFormulaTopic({
+    idSuffix: 'defect', dataTopic: 'defect',
+    keys: ['mn','mN','dm'], targets: ['dm'],
+    CLR: { mn: mpColor('#2B6CB0','#7FB2E8'), mN: mpColor('#6B2BB0','#B27FE8'), dm: mpColor('#7A6B2B','#C9BF7F') },
+    LABEL: { mn:'m(nucleons)', mN:'m(nucleus)', dm:'Δm' },
+    NAME: { mn:'total mass of the separate nucleons', mN:'mass of the nucleus', dm:'mass defect' },
+    UNIT: { mn:'u', mN:'u', dm:'u' },
+    NAME_ALIASES: {
+      mn: ['mass of nucleons', 'total mass of nucleons', 'mass of separate nucleons', 'mass of protons and neutrons', 'nucleon mass'],
+      mN: ['mass of nucleus', 'nuclear mass', 'mass of the nucleus', 'nucleus mass'],
+      dm: ['mass defect', 'mass deficit', 'mass difference', 'change in mass', 'missing mass']
+    },
+    SYMBOL_ALIASES: { mn: ['m(nucleons)', 'mnucleons'], mN: ['m(nucleus)', 'mnucleus'], dm: ['δm', 'deltam', 'dm', 'm'] },
+    UNIT_ALIASES: { mn: MP_UNITS.u, mN: MP_UNITS.u, dm: MP_UNITS.u },
+    fmt: function(k, v){ return (k === 'mn' || k === 'mN') ? v.toFixed(5) : null; },
+    scenarioFmt: function(k, v){ return (k === 'mn' || k === 'mN') ? v.toFixed(5) + ' u' : null; },
+    tokens: function(v){ return { nuc: v.nuc }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: ok,
+    formulaOk: { dm: ok },
+    formulaCorrectDisplay: { dm: 'Δm = m(nucleons) − m(nucleus)' },
+    formulaChoices: { dm: ['Δm = m(nucleons) − m(nucleus)', 'Δm = m(nucleus) − m(nucleons)', 'Δm = m(nucleons) + m(nucleus)'] },
+    scenarios: {
+      dm: [
+        "The protons and neutrons that make up a {nuc} nucleus have a total mass of {mn} when separated. The {nuc} nucleus itself has a mass of {mN}. Calculate the mass defect.",
+        "A {nuc} nucleus has a mass of {mN}, but its separate protons and neutrons add up to {mn}. Calculate the mass deficit of the nucleus.",
+        "Separate nucleons: {mn}. Assembled {nuc} nucleus: {mN}. Calculate the mass defect of the nucleus."
+      ]
+    },
+    generate: function(){
+      var n = pick(NUC);
+      var mn = Number((n.Z*1.00728 + n.N*1.00866).toFixed(5));
+      return { nuc: n.name, mn: mn, mN: n.mN, dm: mn - n.mN };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Stopping voltage: the reverse voltage that just stops the fastest
+  // photoelectrons, Ek(max) = qV (NBTS 91525 summary, "stopping potential").
+  var Q_TEXT = ' (q = 1.60 × 10⁻¹⁹ C)';
+  buildFormulaTopic({
+    idSuffix: 'stop', dataTopic: 'stop',
+    keys: ['V','Ek'], targets: ['Ek','V'],
+    CLR: { V: mpColor('#8A5A1B','#D1A05F'), Ek: mpColor('#1E7A46','#5FCB8C') },
+    LABEL: { V:'V', Ek:'Eₖ' },
+    NAME: { V:'stopping voltage', Ek:'maximum kinetic energy' },
+    UNIT: { V:'V', Ek:'J' },
+    NAME_ALIASES: {
+      V: ['stopping voltage', 'stopping potential', 'voltage', 'potential difference', 'stopping potential difference'],
+      Ek: ['kinetic energy', 'maximum kinetic energy', 'max kinetic energy', 'kinetic energy of the electrons']
+    },
+    SYMBOL_ALIASES: { V: ['v', 'vs', 'vstop'], Ek: ['ek', 'ekmax', 'ke', 'kemax'] },
+    UNIT_ALIASES: { V: ['v', 'volt', 'volts'], Ek: MP_UNITS.E },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: F(['Eₖ = qV', 'Eₖ = Vq', 'Eₖ = eV', 'Eₖ = Ve']),
+    formulaOk: { Ek: F(['Eₖ = qV', 'Eₖ = Vq', 'Eₖ = eV', 'Eₖ = Ve']), V: F(['V = Eₖ ÷ q', 'V = Eₖ ÷ e']) },
+    formulaCorrectDisplay: { Ek: 'Eₖ = qV', V: 'V = Eₖ ÷ q' },
+    formulaChoices: {
+      Ek: ['Eₖ = qV', 'Eₖ = q ÷ V', 'Eₖ = V ÷ q'],
+      V: ['V = Eₖ ÷ q', 'V = Eₖq', 'V = q ÷ Eₖ']
+    },
+    scenarios: {
+      Ek: [
+        "In a photoelectric experiment, a reverse voltage of {V} is just enough to stop the fastest electrons reaching the collector. Calculate their maximum kinetic energy." + Q_TEXT,
+        "The stopping voltage for photoelectrons from a metal is {V}. Calculate the maximum kinetic energy of the photoelectrons." + Q_TEXT,
+        "Electrons released from a lit metal plate are all stopped by a potential difference of {V}. Calculate the maximum kinetic energy they had." + Q_TEXT
+      ],
+      V: [
+        "The fastest photoelectrons from a metal have a kinetic energy of {Ek}. Calculate the stopping voltage." + Q_TEXT,
+        "Photoelectrons leave a plate with a maximum kinetic energy of {Ek}. What reverse voltage would just stop them?" + Q_TEXT
+      ]
+    },
+    generate: function(t){
+      var V = pick([0.50, 0.80, 1.20, 1.60, 2.00, 2.50, 3.10, 0.65]);
+      if(t === 'V'){ var Ek = r3(V*MP_EV); return { Ek: Ek, V: Ek/MP_EV }; }
+      return { V: V, Ek: V*MP_EV };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Ionisation from level n: lift the electron from En up to 0 eV.
+  function ionOk(s){
+    var p = s.split('='); if(p.length !== 2) return false;
+    return ['e(ion)','eion','e','ei','ionisationenergy','ionizationenergy'].indexOf(p[0]) !== -1 &&
+      ['0-en','-en','0-e(n)','-e(n)','0-e','-e'].indexOf(p[1]) !== -1;
+  }
+  var LV = { 1:-13.6, 2:-3.40, 3:-1.51, 4:-0.850 };
+  buildFormulaTopic({
+    idSuffix: 'ionise', dataTopic: 'ionise',
+    keys: ['En','Eion'], targets: ['Eion'],
+    CLR: { En: mpColor('#B02B6C','#E87FB2'), Eion: mpColor('#B02B2B','#E87F7F') },
+    LABEL: { En:'Eₙ', Eion:'E(ion)' },
+    NAME: { En:'energy of the level', Eion:'ionisation energy' },
+    UNIT: { En:'eV', Eion:'eV' },
+    NAME_ALIASES: {
+      En: ['energy', 'energy of level', 'energy of the level', 'energy level', 'energy of electron', 'electron energy'],
+      Eion: ['ionisation energy', 'ionization energy', 'energy to ionise', 'energy to ionize', 'energy needed']
+    },
+    SYMBOL_ALIASES: { En: ['en', 'e'], Eion: ['e(ion)', 'eion', 'ei', 'e'] },
+    UNIT_ALIASES: { En: MP_UNITS.eV, Eion: MP_UNITS.eV },
+    tokens: function(v){ return { n: String(v.n) }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: ionOk,
+    formulaOk: { Eion: ionOk },
+    formulaCorrectDisplay: { Eion: 'E(ion) = 0 − Eₙ' },
+    formulaChoices: { Eion: ['E(ion) = 0 − Eₙ', 'E(ion) = Eₙ', 'E(ion) = Eₙ − 13.6'] },
+    scenarios: {
+      Eion: [
+        "The electron in a hydrogen atom is in level n = {n}, which has an energy of {En}. Calculate the energy needed to ionise the atom from this level, in eV.",
+        "An electron sits in an energy level of {En}. How much energy, in eV, must it be given to escape from the atom completely?",
+        "A hydrogen atom has its electron in the n = {n} level ({En}). Calculate the ionisation energy from this level, in eV."
+      ]
+    },
+    generate: function(){
+      var n = pick([1, 1, 2, 3, 4]);
+      return { n: n, En: LV[n], Eion: -LV[n] };
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Binding energy per nucleon = binding energy ÷ mass number. Higher = more stable.
+  function bpnOk(s){
+    var p = s.split('='); if(p.length !== 2) return false;
+    return ['deltae/a','e/a','be/a','eb/a','e(b)/a','bepernucleon','bindingenergypernucleon','epernucleon'].indexOf(p[0]) !== -1 &&
+      ['deltae/a','e/a','be/a','eb/a','e(b)/a'].indexOf(p[1]) !== -1;
+  }
+  var NUC = [
+    { name:'hydrogen-2', A:2, BE:2.22 }, { name:'helium-4', A:4, BE:28.3 }, { name:'lithium-7', A:7, BE:39.2 },
+    { name:'carbon-12', A:12, BE:92.2 }, { name:'oxygen-16', A:16, BE:127.6 }, { name:'iron-56', A:56, BE:492.3 },
+    { name:'uranium-235', A:235, BE:1784 }, { name:'uranium-238', A:238, BE:1802 }
+  ];
+  buildFormulaTopic({
+    idSuffix: 'bepn', dataTopic: 'bepn',
+    keys: ['BE','A','bpn'], targets: ['bpn'],
+    CLR: { BE: mpColor('#B02B6C','#E87FB2'), A: mpColor('#2B6CB0','#7FB2E8'), bpn: mpColor('#1E7A46','#5FCB8C') },
+    LABEL: { BE:'ΔE', A:'A', bpn:'ΔE/A' },
+    NAME: { BE:'binding energy', A:'mass number', bpn:'binding energy per nucleon' },
+    UNIT: { BE:'MeV', A:'', bpn:'MeV' },
+    NAME_ALIASES: {
+      BE: ['binding energy', 'total binding energy', 'nuclear binding energy'],
+      A: ['mass number', 'nucleon number', 'number of nucleons'],
+      bpn: ['binding energy per nucleon', 'be per nucleon', 'average binding energy']
+    },
+    SYMBOL_ALIASES: { BE: ['δe', 'deltae', 'e', 'be', 'eb'], A: ['a'], bpn: ['δe/a', 'deltae/a', 'be/a', 'eb/a', 'e/a'] },
+    UNIT_ALIASES: { BE: ['mev'], A: MP_UNITS.none, bpn: ['mev', 'mevpernucleon', 'mev/nucleon'] },
+    fmt: function(k, v){ return k === 'A' ? String(v) : null; },
+    scenarioFmt: function(k, v){ return k === 'A' ? String(v) : null; },
+    tokens: function(v){ return { nuc: v.nuc }; },
+    formulaSheetOptions: MP_SHEET,
+    formulaOriginalOk: bpnOk,
+    formulaOk: { bpn: bpnOk },
+    formulaCorrectDisplay: { bpn: 'ΔE/A = ΔE ÷ A' },
+    formulaChoices: { bpn: ['ΔE/A = ΔE ÷ A', 'ΔE/A = ΔE × A', 'ΔE/A = A ÷ ΔE'] },
+    scenarios: {
+      bpn: [
+        "A {nuc} nucleus has a total binding energy of {BE} and a mass number of {A}. Calculate its binding energy per nucleon.",
+        "The binding energy of {nuc} is {BE}. It contains {A} nucleons. Calculate the binding energy per nucleon.",
+        "Calculate the binding energy per nucleon of {nuc} (mass number {A}), whose binding energy is {BE}. A higher value means a more stable nucleus."
+      ]
+    },
+    generate: function(){
+      var n = pick(NUC);
+      return { nuc: n.name, BE: n.BE, A: n.A, bpn: n.BE/n.A };
+    }
+  });
+})();
+</script>
+
+<script>
+// ---------------------------------------------------------------
+// Balancing nuclear equations. Not a formula topic, so it has its own small
+// builder: one term is hidden, the student gives its mass number (top),
+// atomic number (bottom) and symbol. Expert mode also asks the reaction type.
+// ---------------------------------------------------------------
+(function(){
+  "use strict";
+  var P = {
+    alpha: { A:4, Z:2, sym:'He', label:'He (alpha particle)', aliases:['he','α','alpha','alphaparticle','helium','he4','helium4'] },
+    beta: { A:0, Z:-1, sym:'e', label:'e (beta particle, an electron)', aliases:['e','β','beta','electron','betaparticle','β-','e-','betaminus'] },
+    n: { A:1, Z:0, sym:'n', label:'n (neutron)', aliases:['n','neutron'] },
+    p: { A:1, Z:1, sym:'p', label:'p (proton)', aliases:['p','proton','h','hydrogen','h1'] }
+  };
+  var EL = {
+    H:'hydrogen', He:'helium', C:'carbon', N:'nitrogen', O:'oxygen', Co:'cobalt', Ni:'nickel', Kr:'krypton',
+    Sr:'strontium', Y:'yttrium', I:'iodine', Xe:'xenon', Cs:'caesium', Ba:'barium', Pb:'lead', Po:'polonium',
+    Rn:'radon', Ra:'radium', Th:'thorium', U:'uranium', Np:'neptunium', Pu:'plutonium', Am:'americium'
+  };
+  function nuc(A, Z, sym){
+    if(P[sym]) return { A:P[sym].A, Z:P[sym].Z, sym:P[sym].sym, label:P[sym].label, aliases:P[sym].aliases };
+    return { A:A, Z:Z, sym:sym, label:sym + ' (' + EL[sym] + ')', aliases:[sym.toLowerCase(), EL[sym], EL[sym]+A, sym.toLowerCase()+A] };
+  }
+  function t(A, Z, sym, k){ var x = nuc(A, Z, sym); x.k = k || 1; return x; }
+  var REACTIONS = [
+    { type:'alpha decay', left:[t(238,92,'U')], right:[t(234,90,'Th'), t(0,0,'alpha')] },
+    { type:'alpha decay', left:[t(226,88,'Ra')], right:[t(222,86,'Rn'), t(0,0,'alpha')] },
+    { type:'alpha decay', left:[t(210,84,'Po')], right:[t(206,82,'Pb'), t(0,0,'alpha')] },
+    { type:'alpha decay', left:[t(241,95,'Am')], right:[t(237,93,'Np'), t(0,0,'alpha')] },
+    { type:'alpha decay', left:[t(239,94,'Pu')], right:[t(235,92,'U'), t(0,0,'alpha')] },
+    { type:'beta decay', left:[t(14,6,'C')], right:[t(14,7,'N'), t(0,0,'beta')] },
+    { type:'beta decay', left:[t(90,38,'Sr')], right:[t(90,39,'Y'), t(0,0,'beta')] },
+    { type:'beta decay', left:[t(131,53,'I')], right:[t(131,54,'Xe'), t(0,0,'beta')] },
+    { type:'beta decay', left:[t(60,27,'Co')], right:[t(60,28,'Ni'), t(0,0,'beta')] },
+    { type:'beta decay', left:[t(137,55,'Cs')], right:[t(137,56,'Ba'), t(0,0,'beta')] },
+    { type:'beta decay', left:[t(3,1,'H')], right:[t(3,2,'He'), t(0,0,'beta')] },
+    { type:'fusion', left:[t(2,1,'H'), t(3,1,'H')], right:[t(4,2,'He'), t(0,0,'n')] },
+    { type:'fusion', left:[t(2,1,'H'), t(2,1,'H')], right:[t(3,2,'He'), t(0,0,'n')] },
+    { type:'fission', left:[t(0,0,'n'), t(235,92,'U')], right:[t(141,56,'Ba'), t(92,36,'Kr'), t(0,0,'n',3)] },
+    { type:'fission', left:[t(0,0,'n'), t(235,92,'U')], right:[t(140,54,'Xe'), t(94,38,'Sr'), t(0,0,'n',2)] },
+    { type:'transmutation', left:[t(14,7,'N'), t(0,0,'alpha')], right:[t(17,8,'O'), t(0,0,'p')] }
+  ];
+  var TYPES = ['alpha decay', 'beta decay', 'fission', 'fusion', 'transmutation'];
+  var SYMBOL_OPTIONS = (function(){
+    var seen = {}, out = [];
+    REACTIONS.forEach(function(r){ r.left.concat(r.right).forEach(function(x){ if(!seen[x.sym]){ seen[x.sym] = true; out.push({ v:x.sym, label:x.label }); } }); });
+    return out;
+  })();
+
+  var id = 'nuceq';
+  var panel = document.querySelector('.topic-panel[data-topic="nuceq"]');
+  var FIELD_MODE = 'learner', score = 0, asked = 0, ROUND_SIZE = 6, current = null;
+
+  function termHtml(x, hidden){
+    var coef = x.k > 1 ? '<span class="nuc-coef">' + x.k + '</span>' : '';
+    if(hidden) return coef + '<span class="nuc-hidden">?</span>';
+    return coef + '<span class="nuc"><span class="nuc-nums"><span>' + x.A + '</span><span>' + (x.Z < 0 ? '−' + (-x.Z) : x.Z) + '</span></span><span class="nuc-sym">' + x.sym + '</span></span>';
+  }
+  function sideHtml(list, hide){ return list.map(function(x){ return termHtml(x, x === hide); }).join('<span class="nuc-op">+</span>'); }
+
+  function newProblem(){
+    var r = pick(REACTIONS);
+    var candidates = r.left.concat(r.right).filter(function(x){ return x.k === 1; });
+    current = { r: r, hide: pick(candidates) };
+    render();
+  }
+  function render(){
+    var card = document.getElementById('problemCard-'+id);
+    var r = current.r;
+    var typeLine = FIELD_MODE === 'expert' ? '' : '<p class="field-hint" style="margin:0 0 14px">This is ' + (/^[aeiou]/.test(r.type) ? 'an ' : 'a ') + r.type + '.</p>';
+    var symField;
+    if(FIELD_MODE === 'learner'){
+      symField = '<select id="nucSym"><option value="">— choose —</option>' + shuffle(SYMBOL_OPTIONS).map(function(o){ return '<option value="'+o.v+'">'+o.label+'</option>'; }).join('') + '</select>';
+    } else {
+      symField = '<input id="nucSym" type="text" autocomplete="off" spellcheck="false" placeholder="eg He, e, n, Th">';
+    }
+    var typeField = FIELD_MODE === 'expert' ?
+      '<div class="field-row"><label>What kind of reaction is this?</label><select id="nucType"><option value="">— choose —</option>' + TYPES.map(function(x){ return '<option value="'+x+'">'+x+'</option>'; }).join('') + '</select></div>' : '';
+    card.innerHTML =
+      '<p class="problem-text">Find the missing particle so that the equation balances.</p>' +
+      '<div class="nuc-eq">' + sideHtml(r.left, current.hide) + '<span class="nuc-op">→</span>' + sideHtml(r.right, current.hide) + '</div>' +
+      typeLine +
+      '<div class="id-grid id-grid-3" style="margin-bottom:16px">' +
+        '<div class="field-row"><label>Mass number (top)</label><input id="nucA" type="text" inputmode="numeric" autocomplete="off"></div>' +
+        '<div class="field-row"><label>Atomic number (bottom)</label><input id="nucZ" type="text" inputmode="numeric" autocomplete="off"></div>' +
+        '<div class="field-row"><label>Symbol</label>' + symField + '</div>' +
+      '</div>' +
+      typeField +
+      '<p class="field-hint">Top numbers (nucleons) add up to the same total on both sides. Bottom numbers (charge) do too. A beta particle is an electron: top 0, bottom −1 (beta decay also gives out an antineutrino, which has 0 for both, so it does not change the balance).</p>' +
+      '<div class="actions-row">' +
+        '<button class="check-btn" id="checkBtn-'+id+'" type="button">Check</button>' +
+        '<span class="feedback" id="feedback-'+id+'" aria-live="polite"></span>' +
+      '</div>';
+    document.getElementById('checkBtn-'+id).addEventListener('click', check);
+    card.querySelectorAll('input').forEach(function(el){
+      el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+    });
+    document.getElementById('nucA').focus();
+  }
+  function mark(el, ok){ el.classList.remove('ok','bad'); el.classList.add(ok ? 'ok' : 'bad'); }
+  function check(){
+    var h = current.hide;
+    var aEl = document.getElementById('nucA'), zEl = document.getElementById('nucZ'), sEl = document.getElementById('nucSym');
+    var tEl = document.getElementById('nucType');
+    var fb = document.getElementById('feedback-'+id);
+    var aOk = normalizeNumber(aEl.value) === h.A;
+    var zOk = normalizeNumber(zEl.value) === h.Z;
+    var s = sEl.tagName === 'SELECT' ? sEl.value.toLowerCase() : normalizeGuess(sEl.value);
+    var sOk = s !== '' && h.aliases.map(normalizeGuess).indexOf(s) !== -1;
+    var tOk = !tEl || tEl.value === current.r.type;
+    mark(aEl, aOk); mark(zEl, zOk); mark(sEl, sOk); if(tEl) mark(tEl, tOk);
+    if(aOk && zOk && sOk && tOk){
+      score++; asked++;
+      document.getElementById('scoreBadge-'+id).innerHTML = '<b>'+score+'</b> / '+ROUND_SIZE+' correct this round';
+      document.getElementById('checkBtn-'+id).disabled = true;
+      var m = document.getElementById('correctModal');
+      m.hidden = false;
+      setTimeout(function(){ m.hidden = true; if(asked >= ROUND_SIZE){ roundDone(); } else { newProblem(); } }, 1000);
+      return;
+    }
+    if(!aOk) fb.textContent = 'Check the top number: total on the left must equal total on the right.';
+    else if(!zOk) fb.textContent = 'Check the bottom number: the charges must balance on both sides.';
+    else if(!sOk) fb.textContent = 'Numbers right. The bottom number tells you the element (or particle), check the symbol.';
+    else fb.textContent = 'Particle right. Now check what kind of reaction this is.';
+  }
+  function roundDone(){
+    var modal = document.getElementById('roundDoneModal');
+    document.getElementById('roundDoneTitle').textContent = score === ROUND_SIZE ? 'Perfect round!' : 'Round complete';
+    document.getElementById('roundDoneSummary').textContent = score === ROUND_SIZE ? 'All ' + ROUND_SIZE + ' correct in this mode.' : score + ' out of ' + ROUND_SIZE + ' correct. Have another go to lock it in.';
+    var btn = document.getElementById('roundDoneBtn');
+    btn.onclick = function(){ modal.hidden = true; startRound(); };
+    modal.hidden = false;
+    btn.focus();
+  }
+  function startRound(){
+    score = 0; asked = 0;
+    document.getElementById('scoreBadge-'+id).innerHTML = '<b>0</b> / '+ROUND_SIZE+' correct this round';
+    newProblem();
+  }
+  document.getElementById('newRoundBtn-'+id).addEventListener('click', startRound);
+  var modeButtons = panel.querySelectorAll('.mode-btn');
+  function updateModeButtons(){ modeButtons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-mode') === FIELD_MODE); }); }
+  modeButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      if(m === FIELD_MODE) return;
+      FIELD_MODE = m; updateModeButtons(); startRound();
+    });
+  });
+  updateModeButtons();
+  window.formulaLabTopics.push(startRound);
+  startRound();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var topicSelect = document.getElementById('topicSelect');
+  topicSelect.addEventListener('change', function(){
+    var id = topicSelect.value;
+    document.querySelectorAll('.topic-panel').forEach(function(p){
+      p.hidden = (p.getAttribute('data-topic') !== id);
+    });
+  });
+
+  document.getElementById('newStudentBtn').addEventListener('click', function(){
+    (window.formulaLabTopics || []).forEach(function(fn){ fn(); });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var modal = document.getElementById('roundDoneModal');
+      if(!modal.hidden){ document.getElementById('roundDoneBtn').click(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
