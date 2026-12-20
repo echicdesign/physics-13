@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Understanding Electricity</title>
-<link rel="icon" href="../favicon-smile.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Trocchi&display=swap">
 <style>
   :root{
@@ -106,8 +105,7 @@
   .quiz-row{ display:flex; flex-direction:column; gap:8px; margin-bottom:6px; }
   .quiz-row label{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-muted); }
   .qcard.is-unlocked .quiz-row label{ color:rgba(255,255,255,0.75); }
-  .quiz-row input, .quiz-row select{ width:100%; min-width:0; box-sizing:border-box; font-family:'Trocchi', serif; font-size:0.92rem; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:10px 12px; }
-  .quiz-row select{ text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+  .quiz-row input, .quiz-row select{ font-family:'Trocchi', serif; font-size:0.92rem; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--input-line); border-radius:9px; padding:10px 12px; }
   .quiz-row input:focus, .quiz-row select:focus{ outline:none; border-color:var(--qcolor, var(--accent)); box-shadow:0 0 0 3px var(--focus-ring); }
   .quiz-row input.ok, .quiz-row select.ok{ border-color:var(--good); }
   .quiz-row input.bad, .quiz-row select.bad{ border-color:var(--bad); }
@@ -188,6 +186,9 @@
     </div>
 
     <div class="layout">
+      <div class="stage">
+        <canvas id="waveCanvas-ohm" role="img" aria-label="Ohm's Law &amp; Power circuit diagram"></canvas>
+      </div>
       <div class="grid" id="cardsGrid-ohm"></div>
     </div>
   </section>
@@ -262,15 +263,13 @@
 
   <section class="topic-panel" data-topic="cap" hidden>
     <div class="toprow">
-      <span class="badge" id="progressBadge-cap"><b>0</b> / 13 done</span>
+      <span class="badge" id="progressBadge-cap"><b>0</b> / 7 done</span>
       <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick from a list. Confident: type your own answer. Expert: type everything, nothing given.">
         <button class="mode-btn" data-mode="learner" type="button">Learner</button>
         <button class="mode-btn" data-mode="confident" type="button">Confident</button>
         <button class="mode-btn" data-mode="expert" type="button">Expert</button>
       </div>
       <button class="ghost-btn" id="resetBtn-cap" type="button">Next set</button>
-      <a class="ghost-btn" href="Capacitor-Variables.pdf" target="_blank" rel="noopener">📄 Overview</a>
-      <a class="ghost-btn" href="https://claude.ai/artifact/VrGse5sWp1MyUFbwMR7PFQ" target="_blank" rel="noopener">🎵 Ditty</a>
     </div>
 
     <div class="layout">
@@ -280,15 +279,13 @@
 
   <section class="topic-panel" data-topic="ind" hidden>
     <div class="toprow">
-      <span class="badge" id="progressBadge-ind"><b>0</b> / 18 done</span>
+      <span class="badge" id="progressBadge-ind"><b>0</b> / 8 done</span>
       <div class="mode-toggle" role="group" aria-label="Practice mode" title="Learner: pick from a list. Confident: type your own answer. Expert: type everything, nothing given.">
         <button class="mode-btn" data-mode="learner" type="button">Learner</button>
         <button class="mode-btn" data-mode="confident" type="button">Confident</button>
         <button class="mode-btn" data-mode="expert" type="button">Expert</button>
       </div>
       <button class="ghost-btn" id="resetBtn-ind" type="button">Next set</button>
-      <a class="ghost-btn" href="Induction-Variables.pdf" target="_blank" rel="noopener">📄 Overview</a>
-      <a class="ghost-btn" href="https://claude.ai/artifact/VDSe73rZm4pvuAqQ7Su98E" target="_blank" rel="noopener">🎵 Ditty</a>
     </div>
 
     <div class="layout">
@@ -317,37 +314,16 @@
 (function(){
   "use strict";
   var tabButtons = document.querySelectorAll('.tab-btn');
-
-  function selectTab(id, updateUrl){
-    var btn = document.querySelector('.tab-btn[data-topic="' + id + '"]');
-    if(!btn || btn.disabled) return false;
-    tabButtons.forEach(function(b){ b.classList.toggle('active', b === btn); });
-    document.querySelectorAll('.topic-panel').forEach(function(p){
-      p.hidden = (p.getAttribute('data-topic') !== id);
-    });
-    if(updateUrl){
-      try{
-        var url = new URL(window.location.href);
-        url.searchParams.set('tab', id);
-        window.history.replaceState(null, '', url);
-      }catch(e){}
-    }
-    return true;
-  }
-
   tabButtons.forEach(function(btn){
     btn.addEventListener('click', function(){
       if(btn.disabled) return;
-      selectTab(btn.getAttribute('data-topic'), true);
+      var id = btn.getAttribute('data-topic');
+      tabButtons.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.topic-panel').forEach(function(p){
+        p.hidden = (p.getAttribute('data-topic') !== id);
+      });
     });
   });
-
-  // Deep-link: ?tab=cap opens straight to that topic, so a student's
-  // address bar tells you which one they're stuck on.
-  try{
-    var wantedTab = new URLSearchParams(window.location.search).get('tab');
-    if(wantedTab) selectTab(wantedTab, false);
-  }catch(e){}
 
   document.querySelectorAll('.show-pic-btn').forEach(function(btn){
     var box = btn.closest('.toprow').parentElement.querySelector('.picture-box');
@@ -877,6 +853,91 @@
     });
   });
   updateModeButtons();
+
+  // ---------- canvas ----------
+  var canvas = document.getElementById('waveCanvas-ohm');
+  var cctx = canvas.getContext('2d');
+  var cw = 0, ch = 130;
+  var pal = {};
+  function readPalette(){
+    var cs = getComputedStyle(document.documentElement);
+    pal.ink = cs.getPropertyValue('--ink').trim();
+    pal.inkMuted = cs.getPropertyValue('--ink-muted').trim();
+    pal.border = cs.getPropertyValue('--border').trim();
+    QUANTITIES.forEach(function(q){
+      pal[q.key] = isDarkMode() ? q.colorDark : q.colorLight;
+    });
+  }
+  readPalette();
+  if(window.matchMedia){ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readPalette); }
+
+  function sizeCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    cw = rect.width;
+    canvas.width = cw*dpr; canvas.height = ch*dpr;
+    cctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  function render(){
+    cctx.clearRect(0,0,cw,ch);
+
+    var margin = 50;
+    var loopW = Math.max(cw - margin*2, 120);
+    var topY = 25, botY = 100;
+    var leftX = margin, rightX = margin + loopW;
+
+    cctx.strokeStyle = pal.border;
+    cctx.lineWidth = 2;
+    cctx.beginPath();
+    cctx.moveTo(leftX, topY); cctx.lineTo(leftX, botY);
+    cctx.moveTo(leftX, topY); cctx.lineTo(rightX, topY);
+    cctx.moveTo(leftX, botY); cctx.lineTo(rightX, botY);
+    cctx.stroke();
+
+    var zigTop = topY + 10, zigBot = botY - 10, zigN = 6, i, yy, xx;
+    cctx.strokeStyle = unlocked.R ? pal.R : pal.ink;
+    cctx.beginPath();
+    cctx.moveTo(rightX, topY);
+    cctx.lineTo(rightX, zigTop);
+    for(i=0;i<=zigN;i++){
+      yy = zigTop + (zigBot-zigTop)*i/zigN;
+      xx = rightX + (i%2===0 ? -8 : 8);
+      cctx.lineTo(xx, yy);
+    }
+    cctx.lineTo(rightX, zigBot);
+    cctx.lineTo(rightX, botY);
+    cctx.stroke();
+    cctx.fillStyle = pal.inkMuted;
+    cctx.font = "11px 'Trocchi', serif"; cctx.textAlign = 'left';
+    cctx.fillText('R', rightX + 14, (zigTop+zigBot)/2);
+    cctx.textAlign = 'right';
+    cctx.fillText('V', leftX - 8, (topY+botY)/2);
+
+    var speed = unlocked.I ? waveState.I : 1;
+    var perim = 2*loopW + 2*(botY-topY);
+    var tNow = (performance.now()/1000 * speed * 30) % perim;
+    function pointOnLoop(d){
+      if(d < loopW) return {x:leftX+d, y:topY};
+      d -= loopW;
+      if(d < (botY-topY)) return {x:rightX, y:topY+d};
+      d -= (botY-topY);
+      if(d < loopW) return {x:rightX-d, y:botY};
+      d -= loopW;
+      return {x:leftX, y:botY-d};
+    }
+    cctx.fillStyle = unlocked.I ? pal.I : pal.ink;
+    for(var k=0;k<6;k++){
+      var dd = (tNow + k*(perim/6)) % perim;
+      var pt = pointOnLoop(dd);
+      cctx.beginPath(); cctx.arc(pt.x, pt.y, 3.5, 0, 2*Math.PI); cctx.fill();
+    }
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
 
   renderGrid();
   updateProgress();
@@ -2064,7 +2125,6 @@
         "A bigger capacitor can store more charge than a smaller one for the same voltage across it — what is that rating called?",
       ],
       definition:"Capacitance is how much charge a capacitor stores per volt of potential difference across it. It is measured in farads.",
-      img:'caps/dndcaps/capacitance.JPG',
       colorLight:'#1B8A6B', colorDark:'#5FD1AC', fill:'#1B8A6B' },
     { key:'Q', order:2, name:'Charge', symbol:'Q', unit:'C',
       nameAliases:['charge', 'charge stored', 'electric charge'], symbolAliases:['q'], unitAliases:['c', 'coulomb', 'coulombs'],
@@ -2074,7 +2134,6 @@
         "This quantity is calculated using Q = CV — the capacitance times the voltage across the plates.",
       ],
       definition:"Charge (on a capacitor) is the total amount of electric charge stored on its plates. It is measured in coulombs.",
-      img:'caps/dndcaps/charge.JPG',
       colorLight:'#5A2BB0', colorDark:'#A07FE8', fill:'#5A2BB0' },
     { key:'V', order:3, name:'Voltage', symbol:'V', unit:'V',
       nameAliases:['voltage', 'potential difference', 'pd'], symbolAliases:['v'], unitAliases:['v', 'volt', 'volts'],
@@ -2084,7 +2143,6 @@
         "The electrical push driving charge onto a capacitor's plates, same idea as in any other part of a circuit.",
       ],
       definition:"Voltage (on a capacitor) is the potential difference across its plates. It is measured in volts.",
-      img:'caps/dndcaps/voltage.JPG',
       colorLight:'#2B6CB0', colorDark:'#7FB2E8', fill:'#2B6CB0' },
     { key:'E', order:4, name:'Energy stored', symbol:'E', unit:'J',
       nameAliases:['energy stored', 'energy', 'stored energy'], symbolAliases:['e'], unitAliases:['j', 'joule', 'joules'],
@@ -2094,7 +2152,6 @@
         "This quantity is calculated using E = ½QV, or equivalently ½CV² — it isn't measured directly.",
       ],
       definition:"Energy stored is the total electrical energy held in a charged capacitor's field. It is measured in joules.",
-      img:'caps/dndcaps/energy-stored.JPG',
       colorLight:'#B08A2B', colorDark:'#E8CC7F', fill:'#B08A2B' },
     { key:'tau', order:5, name:'Time constant', symbol:'τ', unit:'s',
       nameAliases:['time constant', 'rc time constant'], symbolAliases:['τ', 'tau'], unitAliases:['s', 'sec', 'second', 'seconds'],
@@ -2104,7 +2161,6 @@
         "This quantity is calculated using τ = RC — resistance times capacitance.",
       ],
       definition:"The time constant is how quickly a capacitor charges or discharges through a resistor. It is measured in seconds.",
-      img:'caps/dndcaps/time-constant.JPG',
       colorLight:'#B0562B', colorDark:'#E8A67F', fill:'#B0562B' },
     { key:'Xc', order:6, name:'Capacitive reactance', symbol:'Xc', unit:'Ω',
       nameAliases:['capacitive reactance', 'reactance'], symbolAliases:['xc'], unitAliases:['ω', 'ohm', 'ohms'],
@@ -2114,7 +2170,6 @@
         "This quantity is calculated using Xc = 1 ÷ (2πfC) — it falls as the frequency rises.",
       ],
       definition:"Capacitive reactance is how strongly a capacitor opposes AC current at a given frequency. It is measured in ohms.",
-      img:'caps/dndcaps/capacitive-reactance.JPG',
       colorLight:'#B0562B', colorDark:'#E8A67F', fill:'#B0562B' },
     { key:'Z', order:7, name:'Impedance', symbol:'Z', unit:'Ω',
       nameAliases:['impedance'], symbolAliases:['z'], unitAliases:['ω', 'ohm', 'ohms'],
@@ -2124,69 +2179,7 @@
         "This quantity is calculated using Z = √(R² + Xc²) for a resistor and capacitor in series — not simple addition, because the two oppositions are out of phase.",
       ],
       definition:"Impedance is the total opposition to AC current in a circuit, combining resistance and reactance. It is measured in ohms.",
-      img:'caps/dndcaps/impedance.JPG',
       colorLight:'#8A2B6C', colorDark:'#D67FB2', fill:'#8A2B6C' },
-    { key:'uF2F', order:8, name:'Microfarad–farad conversion', symbol:'×10⁻⁶', unit:'F',
-      nameAliases:['microfarad to farad conversion', 'microfarad-farad conversion', 'micro to farad conversion', 'uf to f conversion', 'the micro conversion', 'converting microfarads to farads'],
-      symbolAliases:['10^-6', '10-6', '1e-6', 'x10^-6', '1x10^-6', '1*10^-6', '0.000001', '10 to the power of -6', '10 to the minus 6'],
-      unitAliases:['f', 'farad', 'farads'],
-      clues:[
-        "A capacitor is labelled 220 µF. What power of ten do you multiply by to turn that into plain farads — and what unit do you end up with?",
-        "Going from µF to F, or back again, means multiplying or dividing by the same power of ten. What is it?",
-        "This conversion is really two 'milli' (×10⁻³) jumps multiplied together — do that twice and you've gone all the way from F down to this unit.",
-      ],
-      definition:"1 µF (microfarad) = 10⁻⁶ F. To go from µF to F, multiply by 10⁻⁶ (divide by a million); to go back from F to µF, multiply by 10⁶ (a million). Two ×10⁻³ (milli) jumps in a row give the same ×10⁻⁶ — handy for checking you've shifted the decimal point the right number of places. Memory trick: full-grown wizards keep their coins in silver cauldrons, but pixies only carry a few in silver thimbles — the exchange rate between a thimble (µF) and a cauldron (F) is 10⁻⁶.",
-      img:'caps/dndcaps/micro farids.jpg',
-      colorLight:'#B02B3A', colorDark:'#E87F8C', fill:'#B02B3A' },
-    { key:'er', order:9, name:'Dielectric constant / relative permittivity', symbol:'εᵣ', unit:'none',
-      nameAliases:['dielectric constant', 'relative permittivity', 'permittivity', 'dielectric', 'dielectric constant / relative permittivity'], symbolAliases:['er', 'epsilonr', 'k'], unitAliases:['none', 'no unit', 'no units', 'nounit', 'dimensionless', '-'],
-      clues:[
-        "How much more charge a capacitor can store with an insulating material between its plates, compared to empty space.",
-        "A capacitor's plates have a plastic film between them instead of a vacuum. The multiplier for how much extra capacitance that gives is called this.",
-        "This quantity goes by two names that mean exactly the same thing — dielectric constant and relative permittivity — both turn up on NCEA papers, so know them both. It has no unit, and on the formula sheet it's written εᵣ (sometimes k).",
-      ],
-      definition:"The dielectric constant — also called relative permittivity — is a ratio describing how much more charge a capacitor can store with an insulating material between its plates, compared to empty space. Both names mean the same thing and both appear in NCEA papers. It has no unit — it's a pure number, written εᵣ (or sometimes k).",
-      img:'caps/dndcaps/Relative Permittivity.jpg',
-      colorLight:'#8A5A1B', colorDark:'#D1A05F', fill:'#8A5A1B' },
-    { key:'A', order:10, name:'Plate area', symbol:'A', unit:'m²',
-      nameAliases:['plate area', 'area', 'area of plates', 'area of the plates'], symbolAliases:['a'], unitAliases:['m2', 'm^2', 'm²', 'square metres', 'square meters', 'square metre'],
-      clues:[
-        "The size of the facing, overlapping surface of each plate in a parallel-plate capacitor.",
-        "A bigger version of this quantity lets a capacitor store more charge, because there's more surface for charge to spread across.",
-        "This is one of the three things (along with plate separation and the material between them) that decide a parallel-plate capacitor's capacitance: C = ε₀εᵣA ÷ d.",
-      ],
-      definition:"Plate area is the size of each overlapping plate surface in a parallel-plate capacitor. A bigger plate area means more capacitance. It is measured in square metres. Think of two bonded treasure chests: a wide chest fits more coins, a narrow one only fits a few — bigger plate area means more coins guarded, i.e. more charge stored.",
-      img:'caps/dndcaps/plate area.jpg',
-      colorLight:'#1B6E8A', colorDark:'#5FC4E8', fill:'#1B6E8A' },
-    { key:'d', order:11, name:'Plate separation', symbol:'d', unit:'m',
-      nameAliases:['plate separation', 'separation', 'distance', 'distance between plates', 'gap'], symbolAliases:['d'], unitAliases:['m', 'metre', 'metres', 'meter', 'meters'],
-      clues:[
-        "The gap between the two plates of a parallel-plate capacitor.",
-        "Pulling a capacitor's plates further apart makes this quantity bigger — and the capacitance smaller.",
-        "This is one of the three things that decide a parallel-plate capacitor's capacitance: C = ε₀εᵣA ÷ d — it's on the bottom, so a bigger value means less capacitance.",
-      ],
-      definition:"Plate separation is the gap between the two plates of a parallel-plate capacitor. A bigger gap means less capacitance. It is measured in metres. Think of a taut ward of magical energy strung between two bonded chests, holding their coins in place: the closer the chests, the tighter and stronger the ward, and the more coins it holds; pull them far apart and the ward goes slack, spilling coins — bigger plate separation means a weaker ward, so less charge stored.",
-      img:'caps/dndcaps/plate distance.jpg',
-      colorLight:'#6C8A2B', colorDark:'#B5D67F', fill:'#6C8A2B' },
-    { key:'f', order:12, name:'Frequency', symbol:'f', unit:'Hz',
-      nameAliases:['frequency'], symbolAliases:['f'], unitAliases:['hz', 'hertz'],
-      clues:[
-        "How many complete cycles of an AC signal happen every second.",
-        "Mains power in NZ alternates at 50 of this quantity every second — written 50 Hz.",
-        "This quantity appears in Xc = 1 ÷ (2πfC) — the higher it is, the less a capacitor opposes the AC current.",
-      ],
-      definition:"Frequency is how many complete cycles of an alternating signal occur each second. It is measured in hertz.",
-      colorLight:'#3A2B8A', colorDark:'#8F7FE8', fill:'#3A2B8A' },
-    { key:'e0', order:13, name:'Permittivity of free space', symbol:'ε₀', unit:'F m⁻¹',
-      nameAliases:['permittivity of free space', 'vacuum permittivity', 'permittivity of a vacuum', 'electric constant'], symbolAliases:['e0', 'epsilon0', 'epsilonnought', 'epsilonnaught'], unitAliases:['f/m', 'fm^-1', 'fm-1', 'f m^-1', 'f m-1', 'farads per metre', 'farads per meter', 'farad per metre', 'farad per meter'],
-      clues:[
-        "The fixed constant that sets how much capacitance you'd get from a given plate area and separation if there were nothing but a vacuum between the plates.",
-        "This quantity never changes from question to question — it's always 8.85 × 10⁻¹² F m⁻¹, always given on the formula sheet, just like g.",
-        "In C = ε₀εᵣA ÷ d, this is the baseline multiplier out the front, before the material's dielectric constant scales it up.",
-      ],
-      definition:"The permittivity of free space (ε₀) is a fixed physical constant, 8.85 × 10⁻¹² F m⁻¹, describing how well a vacuum supports an electric field. It's always given on the formula sheet — it never needs to be calculated.",
-      img:'caps/dndcaps/Permittivity of free space.jpg',
-      colorLight:'#1B8A8A', colorDark:'#5FD1D1', fill:'#1B8A8A' },
   ];
 
   var FIELD_ORDER = ['name','symbol','unit'];
@@ -2199,7 +2192,7 @@
     return out;
   })();
 
-  var unlocked = {"C": false, "Q": false, "V": false, "E": false, "tau": false, "Xc": false, "Z": false, "uF2F": false, "er": false, "A": false, "d": false, "f": false, "e0": false};
+  var unlocked = {"C": false, "Q": false, "V": false, "E": false, "tau": false, "Xc": false, "Z": false};
   var FIELD_MODE = 'learner';
   var seenClues = { learner:{}, confident:{}, expert:{} };
   var fullyCycled = { learner:{}, confident:{}, expert:{} };
@@ -2304,23 +2297,12 @@
     applyQColor(card, q);
 
     var tagHtml = '<span class="tag" hidden></span>';
-    var picHtml = q.img ?
-      '<button type="button" class="qpic-toggle">🖼 Show diagram</button>'
-      : '';
     card.innerHTML =
       tagHtml +
       '<h3 class="qcard-title">Quantity ' + q.order + '</h3>' +
       '<p class="clue"></p>' +
-      picHtml +
       '<div class="quiz"></div>' +
       '<div class="unlocked-panel" hidden></div>';
-
-    var picToggle = card.querySelector('.qpic-toggle');
-    if(picToggle){
-      picToggle.addEventListener('click', function(){
-        window.openPicLightbox(q.img, q.name + ' diagram', picToggle);
-      });
-    }
 
     renderQuizState(q, card);
     return card;
@@ -2513,7 +2495,6 @@
         "A coil with more of this quantity fights harder against a changing current than one with less.",
       ],
       definition:"Inductance is how strongly a coil opposes a change in current through it. It is measured in henries.",
-      img:'ind/dndind/inductance.JPG',
       colorLight:'#1B8A6B', colorDark:'#5FD1AC', fill:'#1B8A6B' },
     { key:'phi', order:2, name:'Magnetic flux', symbol:'Φ', unit:'Wb',
       nameAliases:['magnetic flux', 'flux'], symbolAliases:['φ', 'phi'], unitAliases:['wb', 'weber', 'webers'],
@@ -2523,7 +2504,6 @@
         "This quantity is calculated using Φ = BA — flux density times the area it passes through.",
       ],
       definition:"Magnetic flux is the total amount of magnetic field passing through a loop. It is measured in webers.",
-      img:'ind/dndind/magnetic-flux.JPG',
       colorLight:'#2B6CB0', colorDark:'#7FB2E8', fill:'#2B6CB0' },
     { key:'B', order:3, name:'Magnetic flux density', symbol:'B', unit:'T',
       nameAliases:['magnetic flux density', 'flux density', 'magnetic field strength'], symbolAliases:['b'], unitAliases:['t', 'tesla', 'teslas'],
@@ -2533,7 +2513,6 @@
         "A stronger magnet has more of this quantity than a weaker one of the same size.",
       ],
       definition:"Magnetic flux density is how concentrated a magnetic field is. It is measured in teslas.",
-      img:'ind/dndind/flux-density.JPG',
       colorLight:'#B0562B', colorDark:'#E8A67F', fill:'#B0562B' },
     { key:'eps', order:4, name:'Induced EMF', symbol:'ε', unit:'V',
       nameAliases:['induced emf', 'emf', 'electromotive force'], symbolAliases:['ε', 'epsilon'], unitAliases:['v', 'volt', 'volts'],
@@ -2543,7 +2522,6 @@
         "This quantity is calculated using Faraday's law, from how fast the magnetic flux is changing.",
       ],
       definition:"Induced EMF is the voltage generated by a changing magnetic flux. It is measured in volts.",
-      img:'ind/dndind/induced-emf.JPG',
       colorLight:'#5A2BB0', colorDark:'#A07FE8', fill:'#5A2BB0' },
     { key:'E', order:5, name:'Energy stored', symbol:'E', unit:'J',
       nameAliases:['energy stored', 'energy', 'stored energy'], symbolAliases:['e'], unitAliases:['j', 'joule', 'joules'],
@@ -2553,7 +2531,6 @@
         "This quantity is calculated using E = ½LI² — it isn't measured directly.",
       ],
       definition:"Energy stored is the total energy held in an inductor's magnetic field. It is measured in joules.",
-      img:'ind/dndind/energy-stored.JPG',
       colorLight:'#B08A2B', colorDark:'#E8CC7F', fill:'#B08A2B' },
     { key:'tau', order:6, name:'Time constant', symbol:'τ', unit:'s',
       nameAliases:['time constant', 'lr time constant'], symbolAliases:['τ', 'tau'], unitAliases:['s', 'sec', 'second', 'seconds'],
@@ -2563,7 +2540,6 @@
         "This quantity is calculated using τ = L/R — inductance divided by resistance.",
       ],
       definition:"The time constant is how quickly current in an LR circuit rises or falls. It is measured in seconds.",
-      img:'ind/dndind/time-constant-cart.JPG',
       colorLight:'#6B2BB0', colorDark:'#B27FE8', fill:'#6B2BB0' },
     { key:'XL', order:7, name:'Inductive reactance', symbol:'XL', unit:'Ω',
       nameAliases:['inductive reactance', 'reactance'], symbolAliases:['xl'], unitAliases:['ω', 'ohm', 'ohms'],
@@ -2573,7 +2549,6 @@
         "This quantity is calculated using XL = 2πfL — it rises as the frequency rises.",
       ],
       definition:"Inductive reactance is how strongly an inductor opposes AC current at a given frequency. It is measured in ohms.",
-      img:'ind/dndind/inductive-reactance.JPG',
       colorLight:'#8A5A1B', colorDark:'#D1A05F', fill:'#8A5A1B' },
     { key:'f0', order:8, name:'Resonant frequency', symbol:'f0', unit:'Hz',
       nameAliases:['resonant frequency', 'resonance frequency'], symbolAliases:['f0', 'fo'], unitAliases:['hz', 'hertz'],
@@ -2583,106 +2558,7 @@
         "This quantity is calculated using f0 = 1 ÷ (2π√(LC)) — the frequency where the inductive and capacitive reactances are equal.",
       ],
       definition:"Resonant frequency is the frequency at which an inductor's and a capacitor's reactances cancel out, leaving minimum impedance. It is measured in hertz.",
-      img:'ind/dndind/resonant-frequency.JPG',
       colorLight:'#1B8A6B', colorDark:'#5FD1AC', fill:'#1B8A6B' },
-    { key:'dI', order:9, name:'Change in current', symbol:'ΔI', unit:'A',
-      nameAliases:['change in current', 'current change', 'delta i'], symbolAliases:['δi', 'deltai', 'di'], unitAliases:['a', 'amp', 'amps', 'ampere', 'amperes'],
-      clues:[
-        "How much the current through a coil changes — the difference between its final and starting values.",
-        "A coil's current drops from 5.0 A to zero. The size of this quantity is 5.0 A.",
-        "This quantity appears in ε = −LΔI ÷ Δt — the bigger the current change, the bigger the induced EMF.",
-      ],
-      definition:"Change in current (ΔI) is the difference between a coil's final and starting current — how much the current has changed. It is measured in amps.",
-      colorLight:'#2B8A8A', colorDark:'#7FE8E8', fill:'#2B8A8A' },
-    { key:'dt', order:10, name:'Time taken', symbol:'Δt', unit:'s',
-      nameAliases:['time', 'time taken', 'change in time', 'time interval'], symbolAliases:['δt', 'deltat', 'dt', 't'], unitAliases:['s', 'sec', 'secs', 'second', 'seconds'],
-      clues:[
-        "How long a change in current or magnetic flux takes to happen.",
-        "A coil's current changes steadily over 0.20 s. This quantity is 0.20 s.",
-        "This quantity sits on the bottom of both EMF formulas — ε = −LΔI ÷ Δt and ε = −Δφ ÷ Δt — the faster the change (the smaller this is), the bigger the induced EMF.",
-      ],
-      definition:"Time taken (Δt) is how long a change in current or magnetic flux takes. It is measured in seconds.",
-      colorLight:'#8A2B2B', colorDark:'#E87F7F', fill:'#8A2B2B' },
-    { key:'A', order:11, name:'Coil area', symbol:'A', unit:'m²',
-      nameAliases:['area', 'coil area', 'loop area'], symbolAliases:['a'], unitAliases:['m2', 'm^2', 'm²', 'square metres', 'square meters', 'square metre'],
-      clues:[
-        "The area of the loop or coil sitting in a magnetic field.",
-        "A bigger loop catches more magnetic field lines passing through it, for the same field strength.",
-        "This quantity is calculated using φ = BA — flux density times this area gives the total flux.",
-      ],
-      definition:"Coil area (A) is the area of the loop or coil sitting in a magnetic field. A bigger area catches more flux for the same field strength. It is measured in square metres.",
-      img:'ind/dndind/coil-area.jpg',
-      colorLight:'#1B6E8A', colorDark:'#5FC4E8', fill:'#1B6E8A' },
-    { key:'dphi', order:12, name:'Change in flux', symbol:'Δφ', unit:'Wb',
-      nameAliases:['change in flux', 'change in magnetic flux', 'flux change'], symbolAliases:['δφ', 'δϕ', 'deltaphi', 'dphi'], unitAliases:['wb', 'weber', 'webers'],
-      clues:[
-        "How much the magnetic flux through a loop changes — the difference between its final and starting values.",
-        "A magnet pushed into a loop increases the flux through it by a certain amount — that's this quantity.",
-        "This quantity appears in ε = −Δφ ÷ Δt — the bigger the flux change, the bigger the induced EMF.",
-      ],
-      definition:"Change in flux (Δφ) is the difference between a loop's final and starting magnetic flux — how much the flux has changed. It is measured in webers.",
-      colorLight:'#4B2B8A', colorDark:'#A57FE8', fill:'#4B2B8A' },
-    { key:'Vp', order:13, name:'Primary voltage', symbol:'Vp', unit:'V',
-      nameAliases:['primary voltage', 'input voltage', 'voltage primary'], symbolAliases:['vp'], unitAliases:['v', 'volt', 'volts'],
-      clues:[
-        "The AC voltage supplied to the primary (input) coil of a transformer.",
-        "A transformer's input side is connected to this voltage from the wall socket or supply.",
-        "This quantity appears in Np ÷ Ns = Vp ÷ Vs — the transformer turns-ratio equation.",
-      ],
-      definition:"Primary voltage (Vp) is the AC voltage supplied to a transformer's primary (input) coil. It is measured in volts.",
-      img:'ind/dndind/turns-ratio.JPG',
-      colorLight:'#8A6E1B', colorDark:'#E8C45F', fill:'#8A6E1B' },
-    { key:'Np', order:14, name:'Primary turns', symbol:'Np', unit:'turns',
-      nameAliases:['primary turns', 'turns on primary', 'number of primary turns', 'number of turns primary'], symbolAliases:['np'], unitAliases:['', 'turns', 'turn', 'none', 'no unit', 'no units'],
-      clues:[
-        "How many times the wire is wound around the primary (input) side of a transformer's core.",
-        "More of this quantity on one side of a transformer, relative to the other, changes how much the voltage is stepped up or down.",
-        "This quantity appears in Np ÷ Ns = Vp ÷ Vs — it has no unit, it's just a count of windings.",
-      ],
-      definition:"Primary turns (Np) is the number of times the wire is wound around the primary (input) side of a transformer's core. It has no unit — it's just a count.",
-      img:'ind/dndind/turns-ratio.JPG',
-      colorLight:'#2B8A4B', colorDark:'#7FE8A5', fill:'#2B8A4B' },
-    { key:'Ns', order:15, name:'Secondary turns', symbol:'Ns', unit:'turns',
-      nameAliases:['secondary turns', 'turns on secondary', 'number of secondary turns', 'number of turns secondary'], symbolAliases:['ns'], unitAliases:['', 'turns', 'turn', 'none', 'no unit', 'no units'],
-      clues:[
-        "How many times the wire is wound around the secondary (output) side of a transformer's core.",
-        "More of this quantity than on the primary side steps the voltage up; fewer steps it down.",
-        "This quantity appears in Np ÷ Ns = Vp ÷ Vs — it has no unit, it's just a count of windings.",
-      ],
-      definition:"Secondary turns (Ns) is the number of times the wire is wound around the secondary (output) side of a transformer's core. It has no unit — it's just a count.",
-      img:'ind/dndind/turns-ratio.JPG',
-      colorLight:'#8A1B6E', colorDark:'#E85FC4', fill:'#8A1B6E' },
-    { key:'Vs', order:16, name:'Secondary voltage', symbol:'Vs', unit:'V',
-      nameAliases:['secondary voltage', 'output voltage', 'voltage secondary'], symbolAliases:['vs'], unitAliases:['v', 'volt', 'volts'],
-      clues:[
-        "The AC voltage produced across the secondary (output) coil of a transformer.",
-        "A transformer's output side delivers this voltage to whatever it's powering.",
-        "This quantity appears in Np ÷ Ns = Vp ÷ Vs — the transformer turns-ratio equation.",
-      ],
-      definition:"Secondary voltage (Vs) is the AC voltage produced across a transformer's secondary (output) coil. It is measured in volts.",
-      img:'ind/dndind/turns-ratio.JPG',
-      colorLight:'#1B4B8A', colorDark:'#5FA5E8', fill:'#1B4B8A' },
-    { key:'mH2H', order:17, name:'Millihenry–henry conversion', symbol:'×10⁻³', unit:'H',
-      nameAliases:['millihenry to henry conversion', 'millihenry-henry conversion', 'milli to henry conversion', 'mh to h conversion', 'the milli conversion', 'converting millihenries to henries'],
-      symbolAliases:['10^-3', '10-3', '1e-3', 'x10^-3', '1x10^-3', '1*10^-3', '0.001', '10 to the power of -3', '10 to the minus 3'],
-      unitAliases:['h', 'henry', 'henries'],
-      clues:[
-        "A coil is labelled 10 mH. What power of ten do you multiply by to turn that into plain henries — and what unit do you end up with?",
-        "Going from mH to H, or back again, means multiplying or dividing by the same power of ten. What is it?",
-        "This is a single 'milli' jump — the same ×10⁻³ you'd use to convert any milli-prefixed unit back to its base unit.",
-      ],
-      definition:"1 mH (millihenry) = 10⁻³ H. To go from mH to H, multiply by 10⁻³ (divide by a thousand); to go back from H to mH, multiply by 10³ (a thousand). Memory trick: a full-grown Henry Guardian musters in whole henries, but a fresh recruit only musters in milli-henries — the exchange rate between a recruit (mH) and a full Guardian (H) is 10⁻³.",
-      img:'ind/dndind/inductance.JPG',
-      colorLight:'#1B6E8A', colorDark:'#5FC4E8', fill:'#1B6E8A' },
-    { key:'f', order:18, name:'Frequency', symbol:'f', unit:'Hz',
-      nameAliases:['frequency'], symbolAliases:['f'], unitAliases:['hz', 'hertz'],
-      clues:[
-        "How many complete cycles of an AC signal happen every second.",
-        "Mains power in NZ alternates at 50 of this quantity every second — written 50 Hz.",
-        "This quantity appears in XL = 2πfL — the higher it is, the more an inductor opposes the AC current.",
-      ],
-      definition:"Frequency is how many complete cycles of an alternating signal occur each second. It is measured in hertz.",
-      colorLight:'#3A2B8A', colorDark:'#8F7FE8', fill:'#3A2B8A' },
   ];
 
   var FIELD_ORDER = ['name','symbol','unit'];
@@ -2695,7 +2571,7 @@
     return out;
   })();
 
-  var unlocked = {"L": false, "phi": false, "B": false, "eps": false, "E": false, "tau": false, "XL": false, "f0": false, "dI": false, "dt": false, "A": false, "dphi": false, "Vp": false, "Np": false, "Ns": false, "Vs": false, "mH2H": false, "f": false};
+  var unlocked = {"L": false, "phi": false, "B": false, "eps": false, "E": false, "tau": false, "XL": false, "f0": false};
   var FIELD_MODE = 'learner';
   var seenClues = { learner:{}, confident:{}, expert:{} };
   var fullyCycled = { learner:{}, confident:{}, expert:{} };
@@ -2800,23 +2676,12 @@
     applyQColor(card, q);
 
     var tagHtml = '<span class="tag" hidden></span>';
-    var picHtml = q.img ?
-      '<button type="button" class="qpic-toggle">🖼 Show diagram</button>'
-      : '';
     card.innerHTML =
       tagHtml +
       '<h3 class="qcard-title">Quantity ' + q.order + '</h3>' +
       '<p class="clue"></p>' +
-      picHtml +
       '<div class="quiz"></div>' +
       '<div class="unlocked-panel" hidden></div>';
-
-    var picToggle = card.querySelector('.qpic-toggle');
-    if(picToggle){
-      picToggle.addEventListener('click', function(){
-        window.openPicLightbox(q.img, q.name + ' diagram', picToggle);
-      });
-    }
 
     renderQuizState(q, card);
     return card;
@@ -2980,42 +2845,6 @@
 
   renderGrid();
   updateProgress();
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  var TRACK_URL = "https://metaologist.herokuapp.com/api/log/";
-  var SUBJECT = "electricity", PAGE = "elec-lab";
-  function send(payload){
-    try{
-      var body = JSON.stringify(payload);
-      if(navigator.sendBeacon){ navigator.sendBeacon(TRACK_URL, new Blob([body], {type:'text/plain'})); }
-      else { fetch(TRACK_URL, {method:'POST', headers:{'Content-Type':'text/plain'}, body:body, keepalive:true}).catch(function(){}); }
-    }catch(e){}
-  }
-  function track(eventType, extra){
-    var payload = {event_type:eventType, subject:SUBJECT, page:PAGE};
-    for(var k in extra){ payload[k] = extra[k]; }
-    send(payload);
-  }
-  track('visit');
-  document.addEventListener('click', function(e){
-    var btn = e.target.closest && e.target.closest('.check-btn');
-    if(!btn) return;
-    var scope = btn.closest('.problem-card') || btn.closest('.quiz');
-    if(!scope) return;
-    var bad = scope.querySelectorAll('.bad').length;
-    var ok = scope.querySelectorAll('.ok').length;
-    if(bad + ok === 0) return;
-    var panel = btn.closest('.topic-panel');
-    var modeBtn = panel ? panel.querySelector('.mode-btn.active') : null;
-    track('answer', {
-      topic: panel ? panel.getAttribute('data-topic') : '',
-      level: modeBtn ? modeBtn.getAttribute('data-mode') : '',
-      correct: bad === 0
-    });
-  });
 })();
 </script>
 </body>
